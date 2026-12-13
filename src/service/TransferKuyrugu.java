@@ -70,6 +70,16 @@ public class TransferKuyrugu<T extends Bagaj> {
     }
 
     /**
+     * Belirtilen bagaji kuyruktan siler (synchronized).
+     *
+     * @param bagaj Silinecek bagaj
+     * @return Kuyrukta bulunup silindiyse true
+     */
+    public synchronized boolean sil(T bagaj) {
+        return this.kuyruk.remove(bagaj);
+    }
+
+    /**
      * Kuyrugun anlik kopyasini liste olarak dondurur.
      *
      * @return Kuyruk elemanlarinin kopyasi

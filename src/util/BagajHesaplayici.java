@@ -1,7 +1,9 @@
 package util;
 
 import java.util.List;
+import java.util.Locale;
 import model.Bagaj;
+import model.TakipEdilebilir;
 import model.Ucus;
 
 /**
@@ -17,9 +19,7 @@ public final class BagajHesaplayici {
     public static final double SABIT_ISLEM_UCRETI = 50.0;
 
     /** Tek boyutlu konveyor bolge dizisi */
-    public static final String[] KONVEYOR_BOLGELERI = {
-        "Check-In", "X-Ray Guvenlik", "Ayirma Bandi", "Ucak Yukleme", "Varis Teslim"
-    };
+    public static final String[] KONVEYOR_BOLGELERI = TakipEdilebilir.KONVEYOR_BOLGELERI;
 
     private static final double[] ONCELIK_CARPANLARI = new double[5];
 
@@ -41,8 +41,7 @@ public final class BagajHesaplayici {
      * @return Konveyor bolge adi
      */
     public static String bantBolgesiSec(int siraNo) {
-        int pozitifSira = siraNo < 0 ? -siraNo : siraNo;
-        int indeks = pozitifSira % KONVEYOR_BOLGELERI.length;
+        int indeks = Math.floorMod(siraNo, KONVEYOR_BOLGELERI.length);
         return KONVEYOR_BOLGELERI[indeks];
     }
 
@@ -130,7 +129,7 @@ public final class BagajHesaplayici {
         if (etiket == null) {
             return false;
         }
-        String temiz = etiket.trim().toLowerCase();
+        String temiz = etiket.trim().toLowerCase(Locale.ROOT);
         Boolean sonuc = Boolean.valueOf(temiz.equals("true") || temiz.equals("evet") || temiz.equals("e"));
         return sonuc;
     }
@@ -156,9 +155,7 @@ public final class BagajHesaplayici {
         if (adet == 0) {
             return 0.0;
         }
-        double bolum = toplam / adet;
-        int yuvarlanmisTam = (int) bolum; // explicit daraltma ornegi (kesir kontrolu icin)
-        return (bolum - yuvarlanmisTam) == 0.0 ? (double) yuvarlanmisTam : bolum;
+        return toplam / adet;
     }
 
     /**

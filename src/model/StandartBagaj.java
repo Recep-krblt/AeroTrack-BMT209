@@ -2,7 +2,6 @@ package model;
 
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
-import util.BagajHesaplayici;
 
 /**
  * Standart yolcu bagajini temsil eden alt sinif.
@@ -48,12 +47,12 @@ public class StandartBagaj extends Bagaj {
 
     @Override
     public double ucretsizSinirKgGetir() {
-        return BagajHesaplayici.STANDART_SINIR_KG;
+        return STANDART_SINIR_KG;
     }
 
     @Override
     public double ekstraAgirlikUcretiHesapla() {
-        double agirlikUcreti = BagajHesaplayici.ucretHesapla(getAgirlikKg(), ucretsizSinirKgGetir());
+        double agirlikUcreti = ekstraAgirlikHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.0);
         double hizliTeslimBedeli = this.hizliTeslimMi ? 75.0 : 0.0;
         return agirlikUcreti + hizliTeslimBedeli;
     }

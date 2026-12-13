@@ -3,18 +3,17 @@ package service;
 import exception.BagajBulunamadiException;
 import exception.GecersizBagajVerisiException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import model.Bagaj;
 import model.TakipEdilebilir;
 import model.Ucus;
-import util.BagajHesaplayici;
 
 /**
  * Tum ucuslari, bagajlari ve transfer kuyrugunu yoneten Singleton merkez sinifi.
@@ -30,6 +29,7 @@ public class HavalimaniMerkezi {
     private final Map<String, List<Bagaj>> ucusBagajHaritasi;
     private final TransferKuyrugu<Bagaj> transferKuyrugu;
     private final List<KonveyorDurumKaydi> dahiliLoglar;
+    private final Object simulasyonKilidi;
 
     private HavalimaniMerkezi() {
         this.ucuslar = new ArrayList<>();
@@ -39,6 +39,7 @@ public class HavalimaniMerkezi {
         this.ucusBagajHaritasi = new HashMap<>();
         this.transferKuyrugu = new TransferKuyrugu<>();
         this.dahiliLoglar = new ArrayList<>();
+        this.simulasyonKilidi = new Object();
     }
 
     /**
@@ -93,7 +94,7 @@ public class HavalimaniMerkezi {
             }
         }
         this.ucuslar.add(ucus);
-        this.ucusBagajHaritasi.put(ucus.getUcusKodu(), new ArrayList<>());
+        this.ucusBagajHaritasi.computeIfAbsent(ucus.getUcusKodu(), k -> new ArrayList<>());
     }
 
     /**
@@ -132,6 +133,13 @@ public class HavalimaniMerkezi {
 
         if (!bagaj.isYuklendiMi()) {
             this.transferKuyrugu.ekle(bagaj);
+        } else {
+            for (Ucus u : this.ucuslar) {
+                if (u.getUcusKodu().equalsIgnoreCase(bagaj.getUcusKodu())) {
+                    u.kargoHucresiIsgalEt(bagaj.getKonum());
+                    break;
+                }
+            }
         }
     }
 
@@ -157,6 +165,7 @@ public class HavalimaniMerkezi {
         this.tumBagajlar.remove(hedef);
         this.takipHaritasi.remove(hedef.getTakipNo());
         this.benzersizBagajSeti.remove(hedef);
+        this.transferKuyrugu.sil(hedef);
         List<Bagaj> ucusListesi = this.ucusBagajHaritasi.get(hedef.getUcusKodu());
         if (ucusListesi != null) {
             ucusListesi.remove(hedef);
@@ -170,7 +179,7 @@ public class HavalimaniMerkezi {
         if (takipNo == null || takipNo.trim().isEmpty()) {
             throw new BagajBulunamadiException("Takip numarasi bos olamaz.");
         }
-        String anahtar = takipNo.trim().toUpperCase();
+        String anahtar = takipNo.trim().toUpperCase(Locale.ROOT);
         Bagaj bulunan = this.takipHaritasi.get(anahtar);
         if (bulunan == null) {
             throw new BagajBulunamadiException(anahtar + " takip numarali bagaj bulunamadi.");
@@ -183,11 +192,12 @@ public class HavalimaniMerkezi {
      */
     public synchronized List<Bagaj> bagajAra(String yolcuAdi, String ucusKodu) {
         List<Bagaj> eslesenler = new ArrayList<>();
-        String arananAd = (yolcuAdi == null) ? "" : yolcuAdi.trim().toLowerCase();
-        String arananUcus = (ucusKodu == null) ? "" : ucusKodu.trim().toUpperCase();
+        String arananAd = (yolcuAdi == null) ? "" : yolcuAdi.trim().toLowerCase(Locale.ROOT);
+        String arananUcus = (ucusKodu == null) ? "" : ucusKodu.trim().toUpperCase(Locale.ROOT);
 
         for (Bagaj b : this.tumBagajlar) {
-            boolean adUyuyor = arananAd.isEmpty() || b.getYolcuAdi().toLowerCase().contains(arananAd);
+            boolean adUyuyor = arananAd.isEmpty()
+                    || b.getYolcuAdi().toLowerCase(Locale.ROOT).contains(arananAd);
             boolean ucusUyuyor = arananUcus.isEmpty() || b.getUcusKodu().equalsIgnoreCase(arananUcus);
             if (adUyuyor && ucusUyuyor) {
                 eslesenler.add(b);
@@ -201,10 +211,7 @@ public class HavalimaniMerkezi {
      */
     public synchronized List<Bagaj> siraliBagajlariGetir(Comparator<Bagaj> comparator) {
         if (comparator == null) {
-            TreeSet<Bagaj> dogalSira = new TreeSet<>(this.tumBagajlar);
-            List<Bagaj> sonuc = new ArrayList<>(dogalSira);
-            Collections.sort(sonuc);
-            return sonuc;
+            return new ArrayList<>(new TreeSet<>(this.tumBagajlar));
         }
         List<Bagaj> kopya = new ArrayList<>(this.tumBagajlar);
         kopya.sort(comparator);
@@ -225,7 +232,7 @@ public class HavalimaniMerkezi {
      */
     public synchronized void bagajTaramaTamamla(Bagaj bagaj, String tarayiciAdi) {
         if (!bagaj.isYuklendiMi()) {
-            String yeniBolge = BagajHesaplayici.KONVEYOR_BOLGELERI[1];
+            String yeniBolge = TakipEdilebilir.KONVEYOR_BOLGELERI[1];
             bagaj.durumGuncelle(yeniBolge, TakipEdilebilir.DURUM_TARAMADA);
             dahiliYuklemeLogla(new KonveyorDurumKaydi(bagaj.getTakipNo(), tarayiciAdi, yeniBolge));
         }
@@ -233,20 +240,33 @@ public class HavalimaniMerkezi {
 
     /**
      * Yukleyici thread'in cagirdigi synchronized ucak kargo yerlestirme metodu.
+     *
+     * @return Kargo bolmesinde yer bulunup yuklendiyse true
      */
-    public synchronized void bagajiUcagaYukle(Bagaj bagaj, String bantAdi) {
-        String hucre = null;
+    public synchronized boolean bagajiUcagaYukle(Bagaj bagaj, String bantAdi) {
+        if (bagaj == null || bagaj.isYuklendiMi()) {
+            return false;
+        }
+        Ucus hedefUcus = null;
         for (Ucus u : this.ucuslar) {
             if (u.getUcusKodu().equalsIgnoreCase(bagaj.getUcusKodu())) {
-                hucre = u.kargoHucresiAyir();
+                hedefUcus = u;
                 break;
             }
         }
-        String konumEtiketi = (hucre != null)
-                ? BagajHesaplayici.KONVEYOR_BOLGELERI[3] + " (" + hucre + ")"
-                : BagajHesaplayici.KONVEYOR_BOLGELERI[3];
+        if (hedefUcus == null) {
+            dahiliYuklemeLogla(new KonveyorDurumKaydi(bagaj.getTakipNo(), bantAdi, "UCUS_BULUNAMADI"));
+            return false;
+        }
+        String hucre = hedefUcus.kargoHucresiAyir();
+        if (hucre == null) {
+            dahiliYuklemeLogla(new KonveyorDurumKaydi(bagaj.getTakipNo(), bantAdi, "KARGO_DOLU"));
+            return false;
+        }
+        String konumEtiketi = TakipEdilebilir.KONVEYOR_BOLGELERI[3] + " (" + hucre + ")";
         bagaj.durumGuncelle(konumEtiketi, TakipEdilebilir.DURUM_YUKLENDI);
         dahiliYuklemeLogla(new KonveyorDurumKaydi(bagaj.getTakipNo(), bantAdi, konumEtiketi));
+        return true;
     }
 
     /**
@@ -256,45 +276,50 @@ public class HavalimaniMerkezi {
      * @return Simulasyon sirasinda yuklenen toplam bagaj sayisi
      */
     public int transferSimulasyonuBaslat() {
-        List<Bagaj> yuklenmemisler = new ArrayList<>();
-        synchronized (this) {
-            this.transferKuyrugu.temizle();
-            for (Bagaj b : this.tumBagajlar) {
-                if (!b.isYuklendiMi()) {
-                    yuklenmemisler.add(b);
-                    this.transferKuyrugu.ekle(b);
+        synchronized (this.simulasyonKilidi) {
+            List<Bagaj> yuklenmemisler = new ArrayList<>();
+            synchronized (this) {
+                this.transferKuyrugu.temizle();
+                for (Bagaj b : this.tumBagajlar) {
+                    if (!b.isYuklendiMi()) {
+                        yuklenmemisler.add(b);
+                        this.transferKuyrugu.ekle(b);
+                    }
                 }
             }
+
+            if (yuklenmemisler.isEmpty()) {
+                return 0;
+            }
+
+            GuvenlikTarayiciRunnable tarayiciGorevi = new GuvenlikTarayiciRunnable("XRay-Unite-1", yuklenmemisler, this);
+            Thread tarayiciThread = new Thread(tarayiciGorevi, "Guvenlik-Tarayici");
+            KonveyorYukleyiciThread bant1 = new KonveyorYukleyiciThread("Konveyor-Bant-1", this.transferKuyrugu, this);
+            KonveyorYukleyiciThread bant2 = new KonveyorYukleyiciThread("Konveyor-Bant-2", this.transferKuyrugu, this);
+
+            int toplamYuklenen = 0;
+            try {
+                tarayiciThread.start();
+                tarayiciThread.join();
+
+                bant1.start();
+                bant2.start();
+                bant1.join();
+                bant2.join();
+
+                toplamYuklenen = bant1.getYuklenenSayisi() + bant2.getYuklenenSayisi();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                tarayiciThread.interrupt();
+                bant1.interrupt();
+                bant2.interrupt();
+                System.err.println("Transfer simulasyonu kesintiye ugradi: " + e.getMessage());
+            } finally {
+                System.out.println("Simulasyon tamamlandi. Taranan: " + tarayiciGorevi.getTarananSayisi()
+                        + ", Yuklenen: " + toplamYuklenen);
+            }
+            return toplamYuklenen;
         }
-
-        if (yuklenmemisler.isEmpty()) {
-            return 0;
-        }
-
-        GuvenlikTarayiciRunnable tarayiciGorevi = new GuvenlikTarayiciRunnable("XRay-Unite-1", yuklenmemisler, this);
-        Thread tarayiciThread = new Thread(tarayiciGorevi, "Guvenlik-Tarayici");
-        KonveyorYukleyiciThread bant1 = new KonveyorYukleyiciThread("Konveyor-Bant-1", this.transferKuyrugu, this);
-        KonveyorYukleyiciThread bant2 = new KonveyorYukleyiciThread("Konveyor-Bant-2", this.transferKuyrugu, this);
-
-        int toplamYuklenen = 0;
-        try {
-            tarayiciThread.start();
-            tarayiciThread.join();
-
-            bant1.start();
-            bant2.start();
-            bant1.join();
-            bant2.join();
-
-            toplamYuklenen = bant1.getYuklenenSayisi() + bant2.getYuklenenSayisi();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            System.err.println("Transfer simulasyonu kesintiye ugradi: " + e.getMessage());
-        } finally {
-            System.out.println("Simulasyon tamamlandi. Taranan: " + tarayiciGorevi.getTarananSayisi()
-                    + ", Yuklenen: " + toplamYuklenen);
-        }
-        return toplamYuklenen;
     }
 
     /**
@@ -344,7 +369,11 @@ public class HavalimaniMerkezi {
     }
 
     public synchronized Map<String, List<Bagaj>> getUcusBagajHaritasi() {
-        return new HashMap<>(this.ucusBagajHaritasi);
+        Map<String, List<Bagaj>> kopya = new HashMap<>();
+        for (Map.Entry<String, List<Bagaj>> girdi : this.ucusBagajHaritasi.entrySet()) {
+            kopya.put(girdi.getKey(), new ArrayList<>(girdi.getValue()));
+        }
+        return kopya;
     }
 
     public synchronized List<String> getSonLoglar() {

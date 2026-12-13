@@ -4,6 +4,7 @@ import exception.GecersizBagajVerisiException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -36,17 +37,18 @@ public abstract class Ucus {
     protected Ucus(String ucusKodu, String kalkisHavalimani, String varisHavalimani,
                    LocalDateTime kalkisZamani, short ucusSuresiDk, int kapasite, char terminalKodu)
             throws GecersizBagajVerisiException {
-        if (ucusKodu == null || ucusKodu.trim().length() < 3) {
+        Bagaj.metinGuvenligiDogrula(ucusKodu, "Ucus kodu");
+        if (ucusKodu.trim().length() < 3) {
             throw new GecersizBagajVerisiException("Ucus kodu en az 3 karakter olmalidir.");
         }
-        this.ucusKodu = ucusKodu.trim().toUpperCase();
+        this.ucusKodu = ucusKodu.trim().toUpperCase(Locale.ROOT);
         setKalkisHavalimani(kalkisHavalimani);
         setVarisHavalimani(varisHavalimani);
         this.kalkisZamani = (kalkisZamani != null) ? kalkisZamani : LocalDateTime.now().plusHours(3);
         this.ucusTarihi = this.kalkisZamani.toLocalDate();
         setUcusSuresiDk(ucusSuresiDk);
         setKapasite(kapasite);
-        this.terminalKodu = Character.toUpperCase(terminalKodu);
+        setTerminalKodu(terminalKodu);
         this.aktifMi = true;
         this.ucakKargoBolmesi = new boolean[KARGO_SATIR][KARGO_SUTUN];
         toplamUcusSayaci++;
@@ -103,6 +105,38 @@ public abstract class Ucus {
     }
 
     /**
+     * Dosyadan yuklenen YUKLENDI kayitlarindaki hucre koordinatini (or: B1-H1) isgal eder.
+     *
+     * @param konumMetni Bagajin kayitli konum metni
+     * @return Hucre isgal edildiyse true
+     */
+    public synchronized boolean kargoHucresiIsgalEt(String konumMetni) {
+        if (konumMetni == null) {
+            return false;
+        }
+        int bIndeks = konumMetni.indexOf('B');
+        int tireIndeks = konumMetni.indexOf("-H", bIndeks);
+        if (bIndeks < 0 || tireIndeks < 0) {
+            return false;
+        }
+        try {
+            int satir = Integer.parseInt(konumMetni.substring(bIndeks + 1, tireIndeks).trim()) - 1;
+            int bitis = tireIndeks + 2;
+            while (bitis < konumMetni.length() && Character.isDigit(konumMetni.charAt(bitis))) {
+                bitis++;
+            }
+            int sutun = Integer.parseInt(konumMetni.substring(tireIndeks + 2, bitis)) - 1;
+            if (satir >= 0 && satir < KARGO_SATIR && sutun >= 0 && sutun < KARGO_SUTUN) {
+                ucakKargoBolmesi[satir][sutun] = true;
+                return true;
+            }
+        } catch (NumberFormatException ignored) {
+            return false;
+        }
+        return false;
+    }
+
+    /**
      * 2 boyutlu kargo bolmesi doluluk haritasini konsola yazdirir.
      */
     public synchronized void kargoHaritasiniYazdir() {
@@ -142,10 +176,11 @@ public abstract class Ucus {
     }
 
     public void setKalkisHavalimani(String kalkisHavalimani) throws GecersizBagajVerisiException {
-        if (kalkisHavalimani == null || kalkisHavalimani.trim().length() < 3) {
+        Bagaj.metinGuvenligiDogrula(kalkisHavalimani, "Kalkis havalimani");
+        if (kalkisHavalimani.trim().length() < 3) {
             throw new GecersizBagajVerisiException("Kalkis havalimani kodu en az 3 karakter olmalidir.");
         }
-        this.kalkisHavalimani = kalkisHavalimani.trim().toUpperCase();
+        this.kalkisHavalimani = kalkisHavalimani.trim().toUpperCase(Locale.ROOT);
     }
 
     public String getVarisHavalimani() {
@@ -153,10 +188,11 @@ public abstract class Ucus {
     }
 
     public void setVarisHavalimani(String varisHavalimani) throws GecersizBagajVerisiException {
-        if (varisHavalimani == null || varisHavalimani.trim().length() < 3) {
+        Bagaj.metinGuvenligiDogrula(varisHavalimani, "Varis havalimani");
+        if (varisHavalimani.trim().length() < 3) {
             throw new GecersizBagajVerisiException("Varis havalimani kodu en az 3 karakter olmalidir.");
         }
-        this.varisHavalimani = varisHavalimani.trim().toUpperCase();
+        this.varisHavalimani = varisHavalimani.trim().toUpperCase(Locale.ROOT);
     }
 
     public LocalDateTime getKalkisZamani() {
@@ -200,8 +236,12 @@ public abstract class Ucus {
         return this.terminalKodu;
     }
 
-    public void setTerminalKodu(char terminalKodu) {
-        this.terminalKodu = Character.toUpperCase(terminalKodu);
+    public void setTerminalKodu(char terminalKodu) throws GecersizBagajVerisiException {
+        char buyuk = Character.toUpperCase(terminalKodu);
+        if (buyuk < 'A' || buyuk > 'Z') {
+            throw new GecersizBagajVerisiException("Terminal kodu A-Z arasinda bir harf olmalidir.");
+        }
+        this.terminalKodu = buyuk;
     }
 
     public boolean isAktifMi() {

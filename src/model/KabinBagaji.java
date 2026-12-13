@@ -2,7 +2,6 @@ package model;
 
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
-import util.BagajHesaplayici;
 
 /**
  * Ucak kabinine alinan el bagajini temsil eden alt sinif.
@@ -48,12 +47,12 @@ public class KabinBagaji extends Bagaj {
 
     @Override
     public double ucretsizSinirKgGetir() {
-        return BagajHesaplayici.KABIN_SINIR_KG;
+        return KABIN_SINIR_KG;
     }
 
     @Override
     public double ekstraAgirlikUcretiHesapla() {
-        double agirlikFarki = BagajHesaplayici.ucretHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.25);
+        double agirlikFarki = ekstraAgirlikHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.25);
         double olcuCezasi = this.olcuUygunMu ? 0.0 : 150.0;
         return agirlikFarki + olcuCezasi;
     }

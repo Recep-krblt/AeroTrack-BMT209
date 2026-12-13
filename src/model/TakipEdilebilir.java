@@ -11,6 +11,10 @@ public interface TakipEdilebilir {
     String DURUM_YUKLENDI = "YUKLENDI";
     String DURUM_TESLIM_EDILDI = "TESLIM_EDILDI";
 
+    String[] KONVEYOR_BOLGELERI = {
+        "Check-In", "X-Ray Guvenlik", "Ayirma Bandi", "Ucak Yukleme", "Varis Teslim"
+    };
+
     /**
      * Varligin benzersiz takip kodunu dondurur.
      *

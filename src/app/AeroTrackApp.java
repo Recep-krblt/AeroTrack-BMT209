@@ -65,7 +65,13 @@ public class AeroTrackApp {
             System.out.println("9. Bagaj Agirligi Guncelle / Kayit Sil ve Dosyaya Kaydet");
             System.out.println("0. Gun Sonu Kaydini Al ve Cikis");
 
-            secim = KonsolYardimcisi.tamSayiOku(scanner, "\nSeciminiz (0-9): ", 0, 9);
+            try {
+                secim = KonsolYardimcisi.tamSayiOku(scanner, "\nSeciminiz (0-9): ", 0, 9);
+            } catch (IllegalStateException e) {
+                System.out.println("\nGirdi akisi sonlandi, veriler kaydediliyor...");
+                gunSonuKaydetVeCik();
+                break;
+            }
 
             switch (secim) {
                 case 1:
@@ -204,7 +210,8 @@ public class AeroTrackApp {
                     throw new GecersizBagajVerisiException("Gecersiz bagaj turu.");
             }
 
-            String baslangicBandi = BagajHesaplayici.bantBolgesiSec(Bagaj.getToplamBagajSayaci());
+            String baslangicBandi = TakipEdilebilir.KONVEYOR_BOLGELERI[
+                    Math.floorMod(Bagaj.getToplamBagajSayaci(), 3)];
             yeniBagaj.durumGuncelle(baslangicBandi, TakipEdilebilir.DURUM_KONVEYORDE);
             MERKEZ.bagajKaydet(yeniBagaj);
             System.out.println("Bagaj kaydedildi -> " + yeniBagaj.takipOzetiOlustur());
@@ -269,9 +276,9 @@ public class AeroTrackApp {
                 System.out.println("Tam Ozet    : " + takipRef.takipOzetiOlustur());
             } else {
                 System.out.print("Yolcu Adi (bos birakilabilir): ");
-                String ad = scanner.nextLine().trim();
+                String ad = scanner.hasNextLine() ? scanner.nextLine().trim() : "";
                 System.out.print("Ucus Kodu (bos birakilabilir): ");
-                String ucus = scanner.nextLine().trim();
+                String ucus = scanner.hasNextLine() ? scanner.nextLine().trim() : "";
                 List<Bagaj> sonuclar = MERKEZ.bagajAra(ad, ucus);
                 KonsolYardimcisi.listeyiTabloYazdir(sonuclar);
             }
@@ -298,7 +305,11 @@ public class AeroTrackApp {
             comparator = new Comparator<Bagaj>() {
                 @Override
                 public int compare(Bagaj b1, Bagaj b2) {
-                    return b1.getYolcuAdi().compareToIgnoreCase(b2.getYolcuAdi());
+                    int adFarki = b1.getYolcuAdi().compareToIgnoreCase(b2.getYolcuAdi());
+                    if (adFarki != 0) {
+                        return adFarki;
+                    }
+                    return b1.getTakipNo().compareTo(b2.getTakipNo());
                 }
             };
         }

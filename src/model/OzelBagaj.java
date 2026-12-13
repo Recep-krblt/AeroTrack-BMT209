@@ -2,7 +2,6 @@ package model;
 
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
-import util.BagajHesaplayici;
 
 /**
  * Ek sigorta ve hacim olcumu gerektiren ozel bagaj sinifi (2. seviye kalitim).
@@ -40,12 +39,12 @@ public class OzelBagaj extends Bagaj {
 
     @Override
     public double ucretsizSinirKgGetir() {
-        return BagajHesaplayici.OZEL_SINIR_KG;
+        return OZEL_SINIR_KG;
     }
 
     @Override
     public double ekstraAgirlikUcretiHesapla() {
-        double agirlikUcreti = BagajHesaplayici.ucretHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.15);
+        double agirlikUcreti = ekstraAgirlikHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.15);
         double hacimUcreti = (this.hacimDesi > 40.0f) ? (this.hacimDesi - 40.0f) * 5.0 : 0.0;
         return agirlikUcreti + this.ekSigortaBedeli + hacimUcreti;
     }
@@ -55,8 +54,8 @@ public class OzelBagaj extends Bagaj {
     }
 
     public void setEkSigortaBedeli(double ekSigortaBedeli) throws GecersizBagajVerisiException {
-        if (ekSigortaBedeli < 0.0 || ekSigortaBedeli > 50000.0) {
-            throw new GecersizBagajVerisiException("Ek sigorta bedeli 0 ile 50000 TL arasinda olmalidir.");
+        if (!Double.isFinite(ekSigortaBedeli) || ekSigortaBedeli < 0.0 || ekSigortaBedeli > 50000.0) {
+            throw new GecersizBagajVerisiException("Ek sigorta bedeli 0 ile 50000 TL arasinda sonlu bir sayi olmalidir.");
         }
         this.ekSigortaBedeli = ekSigortaBedeli;
     }
@@ -66,8 +65,8 @@ public class OzelBagaj extends Bagaj {
     }
 
     public void setHacimDesi(float hacimDesi) throws GecersizBagajVerisiException {
-        if (hacimDesi <= 0.0f || hacimDesi > 500.0f) {
-            throw new GecersizBagajVerisiException("Hacim (desi) 0 ile 500 arasinda olmalidir.");
+        if (!Float.isFinite(hacimDesi) || hacimDesi <= 0.0f || hacimDesi > 500.0f) {
+            throw new GecersizBagajVerisiException("Hacim (desi) 0 ile 500 arasinda sonlu bir sayi olmalidir.");
         }
         this.hacimDesi = hacimDesi;
     }

@@ -2,6 +2,7 @@ package model;
 
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
+import java.util.Locale;
 
 /**
  * Uluslararasi ucuslari temsil eden alt sinif.
@@ -49,10 +50,8 @@ public class DisHatUcusu extends Ucus {
     }
 
     public void setGumrukKodu(String gumrukKodu) throws GecersizBagajVerisiException {
-        if (gumrukKodu == null || gumrukKodu.trim().isEmpty()) {
-            throw new GecersizBagajVerisiException("Dis hat ucusunda gumruk kodu bos olamaz.");
-        }
-        this.gumrukKodu = gumrukKodu.trim().toUpperCase();
+        Bagaj.metinGuvenligiDogrula(gumrukKodu, "Gumruk kodu");
+        this.gumrukKodu = gumrukKodu.trim().toUpperCase(Locale.ROOT);
     }
 
     @Override

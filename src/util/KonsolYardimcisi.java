@@ -35,6 +35,9 @@ public final class KonsolYardimcisi {
     public static int tamSayiOku(Scanner scanner, String mesaj, int min, int max) {
         while (true) {
             System.out.print(mesaj);
+            if (!scanner.hasNextLine()) {
+                throw new IllegalStateException("Girdi akisi sonlandi.");
+            }
             String girdi = scanner.nextLine().trim();
             try {
                 int deger = Integer.parseInt(girdi);
@@ -55,11 +58,14 @@ public final class KonsolYardimcisi {
     public static double ondalikOku(Scanner scanner, String mesaj, double min, double max) {
         while (true) {
             System.out.print(mesaj);
+            if (!scanner.hasNextLine()) {
+                throw new IllegalStateException("Girdi akisi sonlandi.");
+            }
             String girdi = scanner.nextLine().trim().replace(',', '.');
             try {
                 double deger = Double.parseDouble(girdi);
-                if (deger < min || deger > max) {
-                    System.out.println("Uyari: Deger " + min + " ile " + max + " araliginda olmalidir.");
+                if (!Double.isFinite(deger) || deger < min || deger > max) {
+                    System.out.println("Uyari: Deger " + min + " ile " + max + " araliginda sonlu bir sayi olmalidir.");
                     continue;
                 }
                 return deger;
@@ -75,7 +81,14 @@ public final class KonsolYardimcisi {
     public static String metinOku(Scanner scanner, String mesaj) {
         while (true) {
             System.out.print(mesaj);
+            if (!scanner.hasNextLine()) {
+                throw new IllegalStateException("Girdi akisi sonlandi.");
+            }
             String girdi = scanner.nextLine().trim();
+            if (girdi.contains("|")) {
+                System.out.println("Uyari: '|' karakteri kullanilamaz.");
+                continue;
+            }
             if (!girdi.isEmpty()) {
                 return girdi;
             }
@@ -89,7 +102,10 @@ public final class KonsolYardimcisi {
     public static boolean evetHayirOku(Scanner scanner, String mesaj) {
         while (true) {
             System.out.print(mesaj + " (E/H): ");
-            String girdi = scanner.nextLine().trim().toUpperCase();
+            if (!scanner.hasNextLine()) {
+                throw new IllegalStateException("Girdi akisi sonlandi.");
+            }
+            String girdi = scanner.nextLine().trim().toUpperCase(Locale.ROOT);
             if (girdi.equals("E") || girdi.equals("EVET")) {
                 return true;
             }

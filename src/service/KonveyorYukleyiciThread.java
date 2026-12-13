@@ -34,8 +34,9 @@ public class KonveyorYukleyiciThread extends Thread {
             if (siradaki == null) {
                 break;
             }
-            this.merkez.bagajiUcagaYukle(siradaki, this.bantAdi);
-            this.yuklenenSayisi++;
+            if (this.merkez.bagajiUcagaYukle(siradaki, this.bantAdi)) {
+                this.yuklenenSayisi++;
+            }
             try {
                 Thread.sleep(35);
             } catch (InterruptedException e) {
