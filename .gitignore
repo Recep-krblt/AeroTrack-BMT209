@@ -1,0 +1,24 @@
+# Derleme çıktıları
+out/
+bin/
+*.class
+
+# Arşivler ve geçici dosyalar
+*.zip
+*.rar
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE dosyaları
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Ders içi yönlendirme notu (teslime dahil değil)
+bak içine .txt
+BMT-209_Proje_Gereksinimler_ve_Kurallar.pdf
+BMT-209_Proje_Teslim_ve_Sunum_Kilavuzu.pdf
