@@ -1,0 +1,232 @@
+package model;
+
+import exception.GecersizBagajVerisiException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Objects;
+
+/**
+ * Ic ve dis hat ucuslarinin ortak ozelliklerini ve 2 boyutlu kargo bolmesini yoneten soyut sinif.
+ */
+public abstract class Ucus {
+
+    public static final int KARGO_SATIR = 4;
+    public static final int KARGO_SUTUN = 5;
+    public static final DateTimeFormatter TARIH_FORMATI = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+    private static int toplamUcusSayaci = 0;
+
+    private final String ucusKodu;
+    private String kalkisHavalimani;
+    private String varisHavalimani;
+    private LocalDateTime kalkisZamani;
+    private LocalDate ucusTarihi;
+    private short ucusSuresiDk;
+    private int kapasite;
+    private char terminalKodu;
+    private boolean aktifMi;
+    private final boolean[][] ucakKargoBolmesi;
+
+    /**
+     * Yeni ucus olusturur ve 2 boyutlu kargo bolme haritasini hazirlar.
+     */
+    protected Ucus(String ucusKodu, String kalkisHavalimani, String varisHavalimani,
+                   LocalDateTime kalkisZamani, short ucusSuresiDk, int kapasite, char terminalKodu)
+            throws GecersizBagajVerisiException {
+        if (ucusKodu == null || ucusKodu.trim().length() < 3) {
+            throw new GecersizBagajVerisiException("Ucus kodu en az 3 karakter olmalidir.");
+        }
+        this.ucusKodu = ucusKodu.trim().toUpperCase();
+        setKalkisHavalimani(kalkisHavalimani);
+        setVarisHavalimani(varisHavalimani);
+        this.kalkisZamani = (kalkisZamani != null) ? kalkisZamani : LocalDateTime.now().plusHours(3);
+        this.ucusTarihi = this.kalkisZamani.toLocalDate();
+        setUcusSuresiDk(ucusSuresiDk);
+        setKapasite(kapasite);
+        this.terminalKodu = Character.toUpperCase(terminalKodu);
+        this.aktifMi = true;
+        this.ucakKargoBolmesi = new boolean[KARGO_SATIR][KARGO_SUTUN];
+        toplamUcusSayaci++;
+    }
+
+    public static int getToplamUcusSayaci() {
+        return toplamUcusSayaci;
+    }
+
+    public abstract String ucusTipiGetir();
+
+    public abstract double bagajKatsayisiGetir();
+
+    public abstract boolean pasaportKontroluGerekliMi();
+
+    /**
+     * Alt siniflarin kapasite doluluk oranini denetlemesi icin protected dogrulama metodu.
+     */
+    protected boolean yolcuSayisiDogrula(int mevcutBagajSayisi) {
+        return mevcutBagajSayisi < this.kapasite;
+    }
+
+    /**
+     * Kalkis zamanina gore check-in isleminin halen acik olup olmadigini kontrol eder.
+     */
+    public boolean checkInAcikMi() {
+        LocalDateTime simdi = LocalDateTime.now();
+        LocalDateTime kapanis = this.kalkisZamani.minusMinutes(45);
+        return simdi.isBefore(kapanis) && this.aktifMi;
+    }
+
+    /**
+     * Ucus kalkisina ek saat hesaplamasi yapar (tahmini varis).
+     */
+    public LocalDateTime tahminiVarisZamaniGetir() {
+        return this.kalkisZamani.plusMinutes(this.ucusSuresiDk);
+    }
+
+    /**
+     * 2 boyutlu ucak kargo bolmesinde bos olan ilk hucreyi synchronized olarak bagaj icin ayirir.
+     *
+     * @return Yerlestirilen hucre etiketi (or: B1-H3) veya doluysa null
+     */
+    public synchronized String kargoHucresiAyir() {
+        for (int satir = 0; satir < ucakKargoBolmesi.length; satir++) {
+            for (int sutun = 0; sutun < ucakKargoBolmesi[satir].length; sutun++) {
+                if (!ucakKargoBolmesi[satir][sutun]) {
+                    ucakKargoBolmesi[satir][sutun] = true;
+                    return "B" + (satir + 1) + "-H" + (sutun + 1);
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 2 boyutlu kargo bolmesi doluluk haritasini konsola yazdirir.
+     */
+    public synchronized void kargoHaritasiniYazdir() {
+        System.out.println("  Kargo Bolmesi Haritasi (" + this.ucusKodu + "):");
+        for (int i = 0; i < ucakKargoBolmesi.length; i++) {
+            System.out.print("    Bolum " + (i + 1) + ": ");
+            for (int j = 0; j < ucakKargoBolmesi[i].length; j++) {
+                System.out.print(ucakKargoBolmesi[i][j] ? "[DOLU] " : "[BOS ] ");
+            }
+            System.out.println();
+        }
+    }
+
+    public synchronized int doluKargoHucreSayisi() {
+        int sayac = 0;
+        for (int i = 0; i < ucakKargoBolmesi.length; i++) {
+            for (int j = 0; j < ucakKargoBolmesi[i].length; j++) {
+                if (ucakKargoBolmesi[i][j]) {
+                    sayac++;
+                }
+            }
+        }
+        return sayac;
+    }
+
+    public String getUcusKodu() {
+        return this.ucusKodu;
+    }
+
+    public String getKalkisHavalimani() {
+        return this.kalkisHavalimani;
+    }
+
+    public void setKalkisHavalimani(String kalkisHavalimani) throws GecersizBagajVerisiException {
+        if (kalkisHavalimani == null || kalkisHavalimani.trim().length() < 3) {
+            throw new GecersizBagajVerisiException("Kalkis havalimani kodu en az 3 karakter olmalidir.");
+        }
+        this.kalkisHavalimani = kalkisHavalimani.trim().toUpperCase();
+    }
+
+    public String getVarisHavalimani() {
+        return this.varisHavalimani;
+    }
+
+    public void setVarisHavalimani(String varisHavalimani) throws GecersizBagajVerisiException {
+        if (varisHavalimani == null || varisHavalimani.trim().length() < 3) {
+            throw new GecersizBagajVerisiException("Varis havalimani kodu en az 3 karakter olmalidir.");
+        }
+        this.varisHavalimani = varisHavalimani.trim().toUpperCase();
+    }
+
+    public LocalDateTime getKalkisZamani() {
+        return this.kalkisZamani;
+    }
+
+    public void setKalkisZamani(LocalDateTime kalkisZamani) {
+        if (kalkisZamani != null) {
+            this.kalkisZamani = kalkisZamani;
+            this.ucusTarihi = kalkisZamani.toLocalDate();
+        }
+    }
+
+    public LocalDate getUcusTarihi() {
+        return this.ucusTarihi;
+    }
+
+    public short getUcusSuresiDk() {
+        return this.ucusSuresiDk;
+    }
+
+    public void setUcusSuresiDk(short ucusSuresiDk) throws GecersizBagajVerisiException {
+        if (ucusSuresiDk <= 0 || ucusSuresiDk > 1500) {
+            throw new GecersizBagajVerisiException("Ucus suresi 1 ile 1500 dakika arasinda olmalidir.");
+        }
+        this.ucusSuresiDk = ucusSuresiDk;
+    }
+
+    public int getKapasite() {
+        return this.kapasite;
+    }
+
+    public void setKapasite(int kapasite) throws GecersizBagajVerisiException {
+        if (kapasite < 10 || kapasite > 600) {
+            throw new GecersizBagajVerisiException("Ucus kapasitesi 10 ile 600 arasinda olmalidir.");
+        }
+        this.kapasite = kapasite;
+    }
+
+    public char getTerminalKodu() {
+        return this.terminalKodu;
+    }
+
+    public void setTerminalKodu(char terminalKodu) {
+        this.terminalKodu = Character.toUpperCase(terminalKodu);
+    }
+
+    public boolean isAktifMi() {
+        return this.aktifMi;
+    }
+
+    public void setAktifMi(boolean aktifMi) {
+        this.aktifMi = aktifMi;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Ucus)) {
+            return false;
+        }
+        Ucus diger = (Ucus) obj;
+        return Objects.equals(this.ucusKodu, diger.ucusKodu);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.ucusKodu);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%-7s | %-7s | %s -> %s | Kalkis: %s | Sure: %d dk | Terminal: %c | Kargo: %d/%d",
+                this.ucusKodu, ucusTipiGetir(), this.kalkisHavalimani, this.varisHavalimani,
+                this.kalkisZamani.format(TARIH_FORMATI), this.ucusSuresiDk, this.terminalKodu,
+                doluKargoHucreSayisi(), KARGO_SATIR * KARGO_SUTUN);
+    }
+}
