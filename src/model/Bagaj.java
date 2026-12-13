@@ -14,6 +14,8 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
 
     public static final double MAKS_BAGAJ_AGIRLIGI_KG = 50.0;
     public static final DateTimeFormatter TARIH_FORMATI = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+    public static final String TABLO_BASLIGI =
+            "Takip No | Bagaj Turu  | Yolcu Adi          | Ucus  | Agirlik (Sinir)    | Oncelik | ToplamUcret | TransferDurum | Ek Detay";
 
     private static int toplamBagajSayaci = 1000;
 
@@ -313,7 +315,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
     @Override
     public String toString() {
         String sinirEtiketi = agirlikSiniriniAstiMi() ? "ASIM VAR" : "NORMAL";
-        return String.format("%-8s | %-14s | %-18s | Ucus:%-6s | %5.1f kg (%s) | Oncelik:%d | %8.2f TL | %s",
+        return String.format("%-8s | %-11s | %-18s | %-6s | %5.1f kg (%-8s) | %-7d | %8.2f TL | %-13s",
                 this.takipNo, bagajTurunuGetir(), this.yolcuAdi, this.ucusKodu,
                 this.agirlikKg, sinirEtiketi, this.oncelikSeviyesi, toplamUcretGetir(), this.durum);
     }

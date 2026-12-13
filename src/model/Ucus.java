@@ -14,6 +14,8 @@ public abstract class Ucus {
     public static final int KARGO_SATIR = 4;
     public static final int KARGO_SUTUN = 5;
     public static final DateTimeFormatter TARIH_FORMATI = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+    public static final String TABLO_BASLIGI =
+            "Ucus    | Tur     | Guzergah   | Kalkis Zamani    | Sure    | Term | Kargo | Ek Bilgi / Check-In";
 
     private static int toplamUcusSayaci = 0;
 
@@ -105,6 +107,11 @@ public abstract class Ucus {
      */
     public synchronized void kargoHaritasiniYazdir() {
         System.out.println("  Kargo Bolmesi Haritasi (" + this.ucusKodu + "):");
+        System.out.print("             ");
+        for (int sutun = 0; sutun < KARGO_SUTUN; sutun++) {
+            System.out.printf("Sutun%d ", sutun + 1);
+        }
+        System.out.println();
         for (int i = 0; i < ucakKargoBolmesi.length; i++) {
             System.out.print("    Bolum " + (i + 1) + ": ");
             for (int j = 0; j < ucakKargoBolmesi[i].length; j++) {
@@ -224,7 +231,7 @@ public abstract class Ucus {
 
     @Override
     public String toString() {
-        return String.format("%-7s | %-7s | %s -> %s | Kalkis: %s | Sure: %d dk | Terminal: %c | Kargo: %d/%d",
+        return String.format("%-7s | %-7s | %s -> %-3s | %-16s | %4d dk | %-4c | %2d/%-2d",
                 this.ucusKodu, ucusTipiGetir(), this.kalkisHavalimani, this.varisHavalimani,
                 this.kalkisZamani.format(TARIH_FORMATI), this.ucusSuresiDk, this.terminalKodu,
                 doluKargoHucreSayisi(), KARGO_SATIR * KARGO_SUTUN);

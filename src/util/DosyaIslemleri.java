@@ -195,7 +195,7 @@ public final class DosyaIslemleri {
 
     private static void bagajlariYaz(List<Bagaj> bagajlar) throws IOException {
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(BAGAJ_DOSYASI, StandardCharsets.UTF_8))) {
-            yazici.write("# AeroTrack Bagaj Kayitlari");
+            yazici.write("# AeroTrack Bagaj Kayitlari (TUR|TAKIP_NO|YOLCU|UCUS|AGIRLIK|ONCELIK|KONUM|DURUM|KAYIT_ZAMANI|EK1|EK2)");
             yazici.newLine();
             for (Bagaj b : bagajlar) {
                 yazici.write(bagajSatiraCevir(b));
@@ -253,6 +253,8 @@ public final class DosyaIslemleri {
             bw.write(merkez.ucusBazliDagilimOzeti());
             bw.newLine();
             bw.write("--- Tum Bagajlar ---");
+            bw.newLine();
+            bw.write(Bagaj.TABLO_BASLIGI);
             bw.newLine();
             for (Bagaj b : merkez.getTumBagajlar()) {
                 bw.write(b.toString());

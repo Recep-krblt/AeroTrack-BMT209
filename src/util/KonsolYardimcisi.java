@@ -109,8 +109,10 @@ public final class KonsolYardimcisi {
             return;
         }
         ayracCiz();
+        System.out.println("No  | " + Bagaj.TABLO_BASLIGI);
+        ayracCiz();
         for (int i = 0; i < liste.size(); i++) {
-            System.out.println((i + 1) + ". " + liste.get(i));
+            System.out.printf("%-3d | %s%n", (i + 1), liste.get(i));
         }
         ayracCiz();
     }

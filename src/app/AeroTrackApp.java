@@ -143,10 +143,14 @@ public class AeroTrackApp {
             System.out.println("Kayitli ucus bulunmuyor.");
             return;
         }
+        System.out.println("No  | " + Ucus.TABLO_BASLIGI);
+        KonsolYardimcisi.ayracCiz();
         for (int i = 0; i < ucuslar.size(); i++) {
             Ucus u = ucuslar.get(i);
-            System.out.println((i + 1) + ". " + u + " | Check-In: " + (u.checkInAcikMi() ? "Acik" : "Kapali"));
+            System.out.printf("%-3d | %s | Check-In: %s%n",
+                    (i + 1), u, (u.checkInAcikMi() ? "Acik" : "Kapali"));
         }
+        KonsolYardimcisi.ayracCiz();
         if (KonsolYardimcisi.evetHayirOku(scanner, "\nBir ucusun 2D kargo bolmesi haritasini gormek ister misiniz")) {
             String kod = KonsolYardimcisi.metinOku(scanner, "Ucus kodu: ");
             try {

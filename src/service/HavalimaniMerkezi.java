@@ -303,6 +303,7 @@ public class HavalimaniMerkezi {
     public synchronized String ucusBazliDagilimOzeti() {
         StringBuilder sb = new StringBuilder();
         sb.append("--- Ucus Bazli Bagaj Dagilimi (Map.entrySet) ---\n");
+        sb.append("Ucus Kodu | Bagaj Adedi | Toplam Agirlik\n");
         for (Map.Entry<String, List<Bagaj>> girdi : this.ucusBagajHaritasi.entrySet()) {
             String ucusKodu = girdi.getKey();
             List<Bagaj> liste = girdi.getValue();
@@ -310,7 +311,7 @@ public class HavalimaniMerkezi {
             for (Bagaj b : liste) {
                 toplamKg += b.getAgirlikKg();
             }
-            sb.append(String.format("Ucus %-6s -> %2d bagaj | Toplam Agirlik: %.1f kg%n",
+            sb.append(String.format("%-9s | %5d bagaj | %8.1f kg%n",
                     ucusKodu, liste.size(), toplamKg));
         }
         sb.append("Takip Haritasi Anahtar Sayisi (keySet): ").append(this.takipHaritasi.keySet().size()).append("\n");

@@ -1,17 +1,19 @@
 === AEROTRACK GUN SONU TRANSFER RAPORU ===
-Olusturulma: 13.12.2026 14:28
+Olusturulma: 13.12.2026 15:01
 Toplam Ucus: 3 | Toplam Bagaj: 4
-Yuklenen: 4 bagaj | Toplam Agirlik: 76,00 kg
+Yuklenen: 0 bagaj | Toplam Agirlik: 0,00 kg
 
 --- Ucus Bazli Bagaj Dagilimi (Map.entrySet) ---
-Ucus PC204  ->  1 bagaj | Toplam Agirlik: 7,5 kg
-Ucus TK1981 ->  2 bagaj | Toplam Agirlik: 44,0 kg
-Ucus TK101  ->  1 bagaj | Toplam Agirlik: 24,5 kg
+Ucus Kodu | Bagaj Adedi | Toplam Agirlik
+PC204     |     1 bagaj |      7,5 kg
+TK1981    |     2 bagaj |     44,0 kg
+TK101     |     1 bagaj |     24,5 kg
 Takip Haritasi Anahtar Sayisi (keySet): 4
 Tum Bagajlar Toplam Tahakkuk (values): 2346,50 TL
 
 --- Tum Bagajlar ---
-BG-1001  | Standart       | Yusuf Kirac        | Ucus:TK101  |  24,5 kg (ASIM VAR) | Oncelik:2 |   595,00 TL | YUKLENDI | Parca:2
-BG-1002  | Ozel           | Recep Karabulut    | Ucus:TK1981 |  28,0 kg (ASIM VAR) | Oncelik:4 |   856,50 TL | YUKLENDI | Sigorta:350,0 TL | Desi:45,5
-BG-1003  | Kirilabilir    | Ayse Demir         | Ucus:TK1981 |  16,0 kg (NORMAL) | Oncelik:5 |   845,00 TL | YUKLENDI | Sigorta:500,0 TL | Desi:30,0 | [KIRILABILIR+Ambalaj]
-BG-1004  | Kabin          | Mehmet Kaya        | Ucus:PC204  |   7,5 kg (NORMAL) | Oncelik:1 |    50,00 TL | YUKLENDI | Olcu:Uygun
+Takip No | Bagaj Turu  | Yolcu Adi          | Ucus  | Agirlik (Sinir)    | Oncelik | ToplamUcret | TransferDurum | Ek Detay
+BG-1001  | Standart    | Yusuf Kirac        | TK101  |  24,5 kg (ASIM VAR) | 2       |   595,00 TL | KAYIT_ALINDI  | Parca:2
+BG-1002  | Ozel        | Recep Karabulut    | TK1981 |  28,0 kg (ASIM VAR) | 4       |   856,50 TL | TARAMADA      | Sigorta:350,0 TL | Desi:45,5
+BG-1003  | Kirilabilir | Ayse Demir         | TK1981 |  16,0 kg (NORMAL  ) | 5       |   845,00 TL | KONVEYORDE    | Sigorta:500,0 TL | Desi:30,0 | [KIRILABILIR+Ambalaj]
+BG-1004  | Kabin       | Mehmet Kaya        | PC204  |   7,5 kg (NORMAL  ) | 1       |    50,00 TL | KAYIT_ALINDI  | Olcu:Uygun
