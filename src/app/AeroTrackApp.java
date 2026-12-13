@@ -337,11 +337,11 @@ public class AeroTrackApp {
                 BagajHesaplayici.ortalamaDegerHesapla(ucretler));
 
         LocalDate bugun = LocalDate.now();
-        LocalDate ikiGunSonra = bugun.plusDays(2);
-        System.out.println("\nOnumuzdeki 2 Gun Icindeki Ucuslar (" + bugun + " - " + ikiGunSonra + "):");
+        LocalDate otuzGunSonra = bugun.plusDays(30);
+        System.out.println("\nOnumuzdeki 30 Gun Icindeki Ucuslar (" + bugun + " - " + otuzGunSonra + "):");
         List<Ucus> yakinUcuslar = new ArrayList<>();
         for (Ucus u : MERKEZ.getUcuslar()) {
-            if (!u.getUcusTarihi().isBefore(bugun) && !u.getUcusTarihi().isAfter(ikiGunSonra)) {
+            if (!u.getUcusTarihi().isBefore(bugun) && !u.getUcusTarihi().isAfter(otuzGunSonra)) {
                 yakinUcuslar.add(u);
             }
         }

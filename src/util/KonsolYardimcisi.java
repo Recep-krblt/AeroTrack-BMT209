@@ -1,6 +1,7 @@
 package util;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Scanner;
 import model.Bagaj;
@@ -20,7 +21,7 @@ public final class KonsolYardimcisi {
      */
     public static void baslikYazdir(String baslik) {
         System.out.println("\n" + AYRAC);
-        System.out.println("  " + baslik.toUpperCase());
+        System.out.println("  " + baslik.toUpperCase(Locale.ROOT));
         System.out.println(AYRAC);
     }
 
