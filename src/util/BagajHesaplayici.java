@@ -41,7 +41,8 @@ public final class BagajHesaplayici {
      * @return Konveyor bolge adi
      */
     public static String bantBolgesiSec(int siraNo) {
-        int indeks = Math.floorMod(siraNo, KONVEYOR_BOLGELERI.length);
+        int uzunluk = KONVEYOR_BOLGELERI.length;
+        int indeks = ((siraNo % uzunluk) + uzunluk) % uzunluk;
         return KONVEYOR_BOLGELERI[indeks];
     }
 
