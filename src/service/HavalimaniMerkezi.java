@@ -162,6 +162,14 @@ public class HavalimaniMerkezi {
      */
     public synchronized void bagajSil(String takipNo) {
         Bagaj hedef = bagajAra(takipNo);
+        if (hedef.isYuklendiMi()) {
+            for (Ucus u : this.ucuslar) {
+                if (u.getUcusKodu().equalsIgnoreCase(hedef.getUcusKodu())) {
+                    u.kargoHucresiBosalt(hedef.getKonum());
+                    break;
+                }
+            }
+        }
         this.tumBagajlar.remove(hedef);
         this.takipHaritasi.remove(hedef.getTakipNo());
         this.benzersizBagajSeti.remove(hedef);

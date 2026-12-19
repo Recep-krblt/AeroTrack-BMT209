@@ -111,13 +111,37 @@ public abstract class Ucus {
      * @return Hucre isgal edildiyse true
      */
     public synchronized boolean kargoHucresiIsgalEt(String konumMetni) {
-        if (konumMetni == null) {
+        int[] koordinat = hucreKoordinatiCoz(konumMetni);
+        if (koordinat == null) {
             return false;
+        }
+        ucakKargoBolmesi[koordinat[0]][koordinat[1]] = true;
+        return true;
+    }
+
+    /**
+     * Silinen yuklu bagajin isgal ettigi hucreyi (or: B1-H1) tekrar bosaltir.
+     *
+     * @param konumMetni Bagajin kayitli konum metni
+     * @return Hucre bosaltildiysa true
+     */
+    public synchronized boolean kargoHucresiBosalt(String konumMetni) {
+        int[] koordinat = hucreKoordinatiCoz(konumMetni);
+        if (koordinat == null || !ucakKargoBolmesi[koordinat[0]][koordinat[1]]) {
+            return false;
+        }
+        ucakKargoBolmesi[koordinat[0]][koordinat[1]] = false;
+        return true;
+    }
+
+    private int[] hucreKoordinatiCoz(String konumMetni) {
+        if (konumMetni == null) {
+            return null;
         }
         int bIndeks = konumMetni.indexOf('B');
         int tireIndeks = konumMetni.indexOf("-H", bIndeks);
         if (bIndeks < 0 || tireIndeks < 0) {
-            return false;
+            return null;
         }
         try {
             int satir = Integer.parseInt(konumMetni.substring(bIndeks + 1, tireIndeks).trim()) - 1;
@@ -127,13 +151,12 @@ public abstract class Ucus {
             }
             int sutun = Integer.parseInt(konumMetni.substring(tireIndeks + 2, bitis)) - 1;
             if (satir >= 0 && satir < KARGO_SATIR && sutun >= 0 && sutun < KARGO_SUTUN) {
-                ucakKargoBolmesi[satir][sutun] = true;
-                return true;
+                return new int[] { satir, sutun };
             }
         } catch (NumberFormatException ignored) {
-            return false;
+            return null;
         }
-        return false;
+        return null;
     }
 
     /**

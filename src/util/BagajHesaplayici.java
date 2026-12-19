@@ -12,11 +12,11 @@ import model.Ucus;
  */
 public final class BagajHesaplayici {
 
-    public static final double STANDART_SINIR_KG = 20.0;
-    public static final double OZEL_SINIR_KG = 25.0;
-    public static final double KABIN_SINIR_KG = 8.0;
-    public static final double KG_BASI_EK_UCRET = 120.0;
-    public static final double SABIT_ISLEM_UCRETI = 50.0;
+    public static final double STANDART_SINIR_KG = Bagaj.STANDART_SINIR_KG;
+    public static final double OZEL_SINIR_KG = Bagaj.OZEL_SINIR_KG;
+    public static final double KABIN_SINIR_KG = Bagaj.KABIN_SINIR_KG;
+    public static final double KG_BASI_EK_UCRET = Bagaj.KG_BASI_EK_UCRET;
+    public static final double SABIT_ISLEM_UCRETI = Bagaj.SABIT_ISLEM_UCRETI;
 
     /** Tek boyutlu konveyor bolge dizisi */
     public static final String[] KONVEYOR_BOLGELERI = TakipEdilebilir.KONVEYOR_BOLGELERI;

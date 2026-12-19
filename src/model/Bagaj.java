@@ -33,7 +33,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
     private String konum;
     private String durum;
     private LocalDateTime kayitZamani;
-    private long kayitEpochMs;
+    private final long kayitEpochMs;
     private boolean yuklendiMi;
 
     /**
@@ -311,6 +311,11 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
 
     public synchronized void setYuklendiMi(boolean yuklendiMi) {
         this.yuklendiMi = yuklendiMi;
+        if (yuklendiMi && !DURUM_YUKLENDI.equals(this.durum) && !DURUM_TESLIM_EDILDI.equals(this.durum)) {
+            this.durum = DURUM_YUKLENDI;
+        } else if (!yuklendiMi && (DURUM_YUKLENDI.equals(this.durum) || DURUM_TESLIM_EDILDI.equals(this.durum))) {
+            this.durum = DURUM_KAYIT_ALINDI;
+        }
     }
 
     @Override

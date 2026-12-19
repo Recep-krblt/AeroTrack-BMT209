@@ -38,6 +38,10 @@ B) Linux / macOS (Bash):
 Not: Derleme çıktıları geçici "out" klasöründe tutulur; teslim .zip arşivinde
 yalnızca src/ altındaki .java dosyaları yer alır (.class dosyaları bulunmaz).
 
+C) Otomatik Doğrulama Testleri (32 test, harici kütüphane gerektirmez):
+   javac -encoding UTF-8 -cp out -d out test\AeroTrackTestRunner.java
+   java -cp out AeroTrackTestRunner
+
 5. KLASÖR VE VERİ DOSYASI YAPISI
 --------------------------------
 - src/exception/ : Checked ve unchecked özel istisna sınıfları
@@ -45,6 +49,7 @@ yalnızca src/ altındaki .java dosyaları yer alır (.class dosyaları bulunmaz
 - src/service/   : Singleton merkez, generic TransferKuyrugu, Thread ve Runnable sınıfları
 - src/util/      : Hesaplama, dosya okuma-yazma ve konsol giriş/tablo yardımcıları
 - src/app/       : AeroTrackApp (main metodu ve 10 maddeli konsol menüsü)
+- test/          : AeroTrackTestRunner.java (32/32 doğrulama testi)
 - data/          : Göreli yol ve File.separator ile okunan/yazılan veri dosyaları
                    (ucuslar.txt, bagajlar.txt, gun_sonu_raporu.txt)
 ================================================================================
