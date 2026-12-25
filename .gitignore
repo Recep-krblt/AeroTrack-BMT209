@@ -7,7 +7,6 @@ bin/
 *.zip
 *.rar
 *.log
-*.docx
 .DS_Store
 Thumbs.db
 
@@ -19,7 +18,10 @@ Thumbs.db
 .classpath
 .project
 
-# Ders içi yönlendirme notu (teslime dahil değil)
+# Ders yönergeleri ve teslim belgeleri (depoda tutulmaz)
+00_Yonergeler/
+01_Rapor_ve_Sunum/
+*.pdf
+*.pptx
+*.docx
 bak içine .txt
-BMT-209_Proje_Gereksinimler_ve_Kurallar.pdf
-BMT-209_Proje_Teslim_ve_Sunum_Kilavuzu.pdf
