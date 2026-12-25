@@ -24,9 +24,7 @@ import model.StandartBagaj;
 import model.Ucus;
 import service.HavalimaniMerkezi;
 
-/**
- * Goreli dosya yollari ve File.separator kullanarak TXT dosyalarindan okuma ve yazma islemlerini yonetir.
- */
+// Ucus, bagaj ve gun sonu raporu dosyalarini okur ve kaydeder.
 public final class DosyaIslemleri {
 
     public static final String VERI_KLASORU = "data";
@@ -37,24 +35,14 @@ public final class DosyaIslemleri {
     private DosyaIslemleri() {
     }
 
-    /**
-     * Program acilisinda ucus ve bagaj dosyalarini okur.
-     *
-     * @param merkez Singleton HavalimaniMerkezi
-     * @throws IOException Dosya okuma hatasi olusursa cagiran tarafa iletilir
-     */
+    // Acilista ucus ve bagaj kayitlarini dosyadan yukler.
     public static void tumVerileriYukle(HavalimaniMerkezi merkez) throws IOException {
         klasorHazirla();
         ucuslariOku(merkez);
         bagajlariOku(merkez);
     }
 
-    /**
-     * Scanner(File) ve hasNextLine() kullanarak ucus kayitlarini okur.
-     *
-     * @param merkez Singleton merkez
-     * @throws IOException Okuma hatasinda
-     */
+    // ucuslar.txt dosyasini okuyup merkeze ekler.
     public static void ucuslariOku(HavalimaniMerkezi merkez) throws IOException {
         File dosya = new File(UCUS_DOSYASI);
         if (!dosya.exists()) {
@@ -102,12 +90,7 @@ public final class DosyaIslemleri {
         }
     }
 
-    /**
-     * BufferedReader + FileReader ve try-with-resources kullanarak bagaj kayitlarini okur.
-     *
-     * @param merkez Singleton merkez
-     * @throws IOException Dosya okuma hatasinda
-     */
+    // bagajlar.txt dosyasini satir satir okuyup merkeze ekler.
     public static void bagajlariOku(HavalimaniMerkezi merkez) throws IOException {
         File dosya = new File(BAGAJ_DOSYASI);
         if (!dosya.exists()) {
@@ -174,12 +157,7 @@ public final class DosyaIslemleri {
         }
     }
 
-    /**
-     * Tum ucus ve bagaj verilerini dosyaya yazar.
-     *
-     * @param merkez Singleton merkez
-     * @throws IOException Yazma hatasinda
-     */
+    // Tum ucus ve bagaj kayitlarini dosyalara kaydeder.
     public static void tumVerileriKaydet(HavalimaniMerkezi merkez) throws IOException {
         klasorHazirla();
         ucuslariYaz(merkez.getUcuslar());
@@ -188,6 +166,7 @@ public final class DosyaIslemleri {
 
     private static void ucuslariYaz(List<Ucus> ucuslar) throws IOException {
         File hedef = new File(UCUS_DOSYASI);
+        // Yazma yarida kalirsa eski dosya bozulmasin diye once .tmp dosyasina yaziyoruz
         File gecici = new File(UCUS_DOSYASI + ".tmp");
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(gecici, StandardCharsets.UTF_8))) {
             yazici.write("# AeroTrack Ucus Kayitlari (TIP|KOD|KALKIS|VARIS|KALKIS_ZAMANI|SURE_DK|KAPASITE|TERMINAL|EKSTRA)");
@@ -258,16 +237,12 @@ public final class DosyaIslemleri {
         throw new IllegalArgumentException("Desteklenmeyen bagaj turu: " + b.getClass().getName());
     }
 
-    /**
-     * Varsayilan gun sonu rapor dosyasina ozet yazar (overload 1).
-     */
+    // Varsayilan yola gun sonu raporunu yazar.
     public static void raporKaydet(HavalimaniMerkezi merkez) throws IOException {
         raporKaydet(merkez, RAPOR_DOSYASI);
     }
 
-    /**
-     * Belirtilen dosya yoluna gun sonu raporunu yazar (overload 2).
-     */
+    // Belirtilen dosya yoluna gun sonu raporunu yazar.
     public static void raporKaydet(HavalimaniMerkezi merkez, String dosyaYolu) throws IOException {
         klasorHazirla();
         File hedef = new File(dosyaYolu);

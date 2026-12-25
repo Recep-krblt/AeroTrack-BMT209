@@ -2,9 +2,7 @@ package model;
 
 import java.util.Comparator;
 
-/**
- * Bagajlari once toplam ucrete gore (buyukten kucuge), esitlikte kayit zamanina gore siralar.
- */
+// Bagajlari once ucrete (azalan), esitlikte kayit zamanina gore siralar.
 public class UcretVeTarihComparator implements Comparator<Bagaj> {
 
     @Override

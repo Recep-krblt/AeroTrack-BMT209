@@ -3,25 +3,19 @@ package model;
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
 
-/**
- * Yurt ici tarifeli ucuslari temsil eden alt sinif.
- */
+// Yurt ici ucus sinifi.
 public class IcHatUcusu extends Ucus {
 
     private boolean hizliCheckInVarMi;
 
-    /**
-     * Varsayilan olarak hizli check-in olmadan ic hat ucusu olusturur (this() zinciri).
-     */
+    // Hizli check-in olmadan ic hat ucusu olusturur.
     public IcHatUcusu(String ucusKodu, String kalkisHavalimani, String varisHavalimani,
                       LocalDateTime kalkisZamani, short ucusSuresiDk, int kapasite, char terminalKodu)
             throws GecersizBagajVerisiException {
         this(ucusKodu, kalkisHavalimani, varisHavalimani, kalkisZamani, ucusSuresiDk, kapasite, terminalKodu, false);
     }
 
-    /**
-     * Tum parametrelerle ic hat ucusu olusturur.
-     */
+    // Tum bilgileriyle ic hat ucusu olusturur.
     public IcHatUcusu(String ucusKodu, String kalkisHavalimani, String varisHavalimani,
                       LocalDateTime kalkisZamani, short ucusSuresiDk, int kapasite,
                       char terminalKodu, boolean hizliCheckInVarMi) throws GecersizBagajVerisiException {

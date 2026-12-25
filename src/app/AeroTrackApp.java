@@ -26,9 +26,7 @@ import util.BagajHesaplayici;
 import util.DosyaIslemleri;
 import util.KonsolYardimcisi;
 
-/**
- * AeroTrack Akilli Hava Limani Bagaj ve Transfer Takip Sistemi ana uygulama sinifi.
- */
+// AeroTrack uygulamasinin ana sinifi ve konsol menusu.
 public class AeroTrackApp {
 
     private static final HavalimaniMerkezi MERKEZ = HavalimaniMerkezi.getInstance();
@@ -57,7 +55,7 @@ public class AeroTrackApp {
             System.out.println("1. Yeni Ucus Tanimla (Ic Hat / Dis Hat)");
             System.out.println("2. Ucuslari ve 2D Kargo Bolmesi Haritasini Listele");
             System.out.println("3. Yeni Yolcu ve Bagaj Kaydi Olustur");
-            System.out.println("4. Ekstra Bagaj Ucreti ve Polimorfik Detay Incele");
+            System.out.println("4. Ekstra Bagaj Ucreti ve Bagaj Detayi Incele");
             System.out.println("5. Takip Numarasi ile Anlik Durum ve Konum Sorgula");
             System.out.println("6. Bagajlari Sirala ve Listele (Comparable / Comparator)");
             System.out.println("7. Es Zamanli Konveyor ve Ucak Yukleme Simulasyonunu Baslat");
@@ -225,18 +223,18 @@ public class AeroTrackApp {
     }
 
     private static void polimorfikUcretIncele(Scanner scanner) {
-        KonsolYardimcisi.baslikYazdir("Ekstra Bagaj Ucreti ve Polimorfik Inceleme");
+        KonsolYardimcisi.baslikYazdir("Ekstra Bagaj Ucreti ve Bagaj Detayi");
         String takipNo = KonsolYardimcisi.metinOku(scanner, "Takip Numarasi (or: BG-1001): ");
         try {
             Bagaj bagaj = MERKEZ.bagajAra(takipNo);
-            Ucretlendirilebilir ucretRef = bagaj; // Interface referansi ile dinamik baglama
+            Ucretlendirilebilir ucretRef = bagaj;
             System.out.println("Bagaj Turu     : " + bagaj.bagajTurunuGetir());
             System.out.println("Ucretsiz Sinir : " + bagaj.ucretsizSinirKgGetir() + " kg");
             System.out.println("Temel Ucret    : " + String.format("%.2f TL", ucretRef.temelUcretHesapla()));
             System.out.println("Ekstra Ucret   : " + String.format("%.2f TL", ucretRef.ekstraAgirlikUcretiHesapla()));
             System.out.println("Toplam Ucret   : " + String.format("%.2f TL", ucretRef.toplamUcretGetir()));
 
-            // instanceof ile guvenli tur donusumu (downcasting)
+            // Alt sinif turune gore ek bilgi goster
             if (bagaj instanceof KirilabilirBagaj) {
                 KirilabilirBagaj kb = (KirilabilirBagaj) bagaj;
                 System.out.println("Ozel Detay     : Kirilabilir Bagaj | Ambalaj: "
@@ -301,7 +299,7 @@ public class AeroTrackApp {
         } else if (olcut == 3) {
             comparator = new UcretVeTarihComparator();
         } else if (olcut == 4) {
-            // Anonim ic sinif ornegi
+            // Yolcu adina gore karsilastirma
             comparator = new Comparator<Bagaj>() {
                 @Override
                 public int compare(Bagaj b1, Bagaj b2) {

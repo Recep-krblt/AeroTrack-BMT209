@@ -2,9 +2,7 @@ package model;
 
 import java.util.Comparator;
 
-/**
- * Bagajlari agirliklarina gore buyukten kucuge siralayan Comparator sinifi.
- */
+// Bagajlari agirliklarina gore azalan siralar.
 public class AgirlikComparator implements Comparator<Bagaj> {
 
     @Override

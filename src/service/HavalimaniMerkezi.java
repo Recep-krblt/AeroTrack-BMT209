@@ -15,9 +15,7 @@ import model.Bagaj;
 import model.TakipEdilebilir;
 import model.Ucus;
 
-/**
- * Tum ucuslari, bagajlari ve transfer kuyrugunu yoneten Singleton merkez sinifi.
- */
+// Ucuslari, bagajlari ve transfer surecini yoneten tekil merkez sinifi.
 public class HavalimaniMerkezi {
 
     private static HavalimaniMerkezi instance;
@@ -42,11 +40,7 @@ public class HavalimaniMerkezi {
         this.simulasyonKilidi = new Object();
     }
 
-    /**
-     * Singleton ornegini dondurur.
-     *
-     * @return Tekil HavalimaniMerkezi nesnesi
-     */
+    // Merkezin tek ornegini dondurur.
     public static synchronized HavalimaniMerkezi getInstance() {
         if (instance == null) {
             instance = new HavalimaniMerkezi();
@@ -54,9 +48,7 @@ public class HavalimaniMerkezi {
         return instance;
     }
 
-    /**
-     * Ic sinif (static nested class) ornegi: konveyor yukleme ozeti tutar.
-     */
+    // Yuklenen bagaj sayisi ve toplam agirlik ozeti.
     public static class KonveyorIstatistik {
         private final int yuklenenAdet;
         private final double toplamAgirlikKg;
@@ -81,9 +73,7 @@ public class HavalimaniMerkezi {
         }
     }
 
-    /**
-     * Yeni ucus ekler ve ic ice ucus->bagaj haritasinda bos listesini olusturur.
-     */
+    // Yeni ucus ekler ve bos bagaj listesini hazirlar.
     public synchronized void ucusEkle(Ucus ucus) throws GecersizBagajVerisiException {
         if (ucus == null) {
             throw new GecersizBagajVerisiException("Ucus nesnesi null olamaz.");
@@ -97,9 +87,7 @@ public class HavalimaniMerkezi {
         this.ucusBagajHaritasi.computeIfAbsent(ucus.getUcusKodu(), k -> new ArrayList<>());
     }
 
-    /**
-     * Ucus koduna gore ucus nesnesini dondurur.
-     */
+    // Ucus koduna gore ucusu bulur.
     public synchronized Ucus ucusBul(String ucusKodu) {
         if (ucusKodu != null) {
             for (Ucus u : this.ucuslar) {
@@ -111,9 +99,7 @@ public class HavalimaniMerkezi {
         throw new BagajBulunamadiException("Ucus bulunamadi: " + ucusKodu);
     }
 
-    /**
-     * Bagaji tum koleksiyonlara (List, Map, HashSet, ic ice Map ve TransferKuyrugu) ekler.
-     */
+    // Bagaji listelere ve yuklenmediyse transfer kuyruguna ekler.
     public synchronized void bagajKaydet(Bagaj bagaj) throws GecersizBagajVerisiException {
         if (bagaj == null) {
             throw new GecersizBagajVerisiException("Bagaj nesnesi null olamaz.");
@@ -143,9 +129,7 @@ public class HavalimaniMerkezi {
         }
     }
 
-    /**
-     * Mevcut bagajin agirligini gunceller ve koleksiyonlarda guncelleme (set / replace) ornegi uygular.
-     */
+    // Bagajin agirligini gunceller.
     public synchronized void bagajAgirligiGuncelle(String takipNo, double yeniAgirlik)
             throws GecersizBagajVerisiException {
         Bagaj hedef = bagajAra(takipNo);
@@ -157,9 +141,7 @@ public class HavalimaniMerkezi {
         this.takipHaritasi.replace(hedef.getTakipNo(), hedef);
     }
 
-    /**
-     * Takip numarasina gore bagaji tum koleksiyonlardan siler.
-     */
+    // Bagaji kayitlardan siler; ucaga yukluyse kargo hucresini bosaltir.
     public synchronized void bagajSil(String takipNo) {
         Bagaj hedef = bagajAra(takipNo);
         if (hedef.isYuklendiMi()) {
@@ -180,9 +162,7 @@ public class HavalimaniMerkezi {
         }
     }
 
-    /**
-     * Takip numarasi ile bagaj arar (metot overloading 1).
-     */
+    // Takip numarasi ile tek bagaj arar.
     public synchronized Bagaj bagajAra(String takipNo) {
         if (takipNo == null || takipNo.trim().isEmpty()) {
             throw new BagajBulunamadiException("Takip numarasi bos olamaz.");
@@ -195,9 +175,7 @@ public class HavalimaniMerkezi {
         return bulunan;
     }
 
-    /**
-     * Yolcu adi ve ucus koduna gore bagajlari arar (metot overloading 2).
-     */
+    // Yolcu adi ve ucus koduna gore filtreleyip listeler.
     public synchronized List<Bagaj> bagajAra(String yolcuAdi, String ucusKodu) {
         List<Bagaj> eslesenler = new ArrayList<>();
         String arananAd = (yolcuAdi == null) ? "" : yolcuAdi.trim().toLowerCase(Locale.ROOT);
@@ -214,9 +192,7 @@ public class HavalimaniMerkezi {
         return eslesenler;
     }
 
-    /**
-     * Bagajlari verilen Comparator'a gore veya null ise TreeSet/Comparable dogal sirasina gore dondurur.
-     */
+    // Verilen karsilastiriciya gore (null ise dogal sirayla) bagaj listesini dondurur.
     public synchronized List<Bagaj> siraliBagajlariGetir(Comparator<Bagaj> comparator) {
         if (comparator == null) {
             return new ArrayList<>(new TreeSet<>(this.tumBagajlar));
@@ -226,18 +202,14 @@ public class HavalimaniMerkezi {
         return kopya;
     }
 
-    /**
-     * Paket-ici log kaydi ekler (sadece service paketi siniflari kullanir).
-     */
+    // Konveyor hareket logu ekler.
     synchronized void dahiliYuklemeLogla(KonveyorDurumKaydi kayit) {
         if (kayit != null) {
             this.dahiliLoglar.add(kayit);
         }
     }
 
-    /**
-     * Guvenlik tarayici thread'inin cagirdigi synchronized durum guncelleme metodu.
-     */
+    // X-Ray taramasindan gecen bagajin durumunu gunceller.
     public synchronized void bagajTaramaTamamla(Bagaj bagaj, String tarayiciAdi) {
         if (!bagaj.isYuklendiMi()) {
             String yeniBolge = TakipEdilebilir.KONVEYOR_BOLGELERI[1];
@@ -246,11 +218,7 @@ public class HavalimaniMerkezi {
         }
     }
 
-    /**
-     * Yukleyici thread'in cagirdigi synchronized ucak kargo yerlestirme metodu.
-     *
-     * @return Kargo bolmesinde yer bulunup yuklendiyse true
-     */
+    // Bagaj icin ucakta bos kargo hucresi ayirip yukler.
     public synchronized boolean bagajiUcagaYukle(Bagaj bagaj, String bantAdi) {
         if (bagaj == null || bagaj.isYuklendiMi()) {
             return false;
@@ -277,13 +245,9 @@ public class HavalimaniMerkezi {
         return true;
     }
 
-    /**
-     * Hem Thread alt sinifi (KonveyorYukleyiciThread) hem Runnable (GuvenlikTarayiciRunnable) kullanarak
-     * es zamanli bagaj tarama ve ucak yukleme simulasyonunu calistirir.
-     *
-     * @return Simulasyon sirasinda yuklenen toplam bagaj sayisi
-     */
+    // Once X-Ray taramasini, ardindan iki konveyor bandiyla ucak yuklemeyi calistirir.
     public int transferSimulasyonuBaslat() {
+        // Ayni anda iki simulasyon calismasin diye ayri kilit kullaniyoruz
         synchronized (this.simulasyonKilidi) {
             List<Bagaj> yuklenmemisler = new ArrayList<>();
             synchronized (this) {
@@ -330,9 +294,7 @@ public class HavalimaniMerkezi {
         }
     }
 
-    /**
-     * Map uzerinde entrySet() ve keySet()/values() ile ucus bazli bagaj dagilimini dondurur.
-     */
+    // Ucus bazinda bagaj adet, agirlik ve toplam ucret ozetini hazirlar.
     public synchronized String ucusBazliDagilimOzeti() {
         StringBuilder sb = new StringBuilder();
         sb.append("--- Ucus Bazli Bagaj Dagilimi (Map.entrySet) ---\n");

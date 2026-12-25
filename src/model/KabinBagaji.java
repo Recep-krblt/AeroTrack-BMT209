@@ -3,25 +3,19 @@ package model;
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
 
-/**
- * Ucak kabinine alinan el bagajini temsil eden alt sinif.
- */
+// Ucak kabinine alinan el bagaji sinifi.
 public class KabinBagaji extends Bagaj {
 
     private boolean olcuUygunMu;
     private boolean dizustuVarMi;
 
-    /**
-     * Kisa yapici: dizustu bilgisi varsayilan false kabul edilir.
-     */
+    // Dizustu secenegi belirtilmeden kabin bagaji olusturur.
     public KabinBagaji(String yolcuAdi, String ucusKodu, double agirlikKg,
                        byte oncelikSeviyesi, boolean olcuUygunMu) throws GecersizBagajVerisiException {
         this(yolcuAdi, ucusKodu, agirlikKg, oncelikSeviyesi, olcuUygunMu, false);
     }
 
-    /**
-     * Kabin bagaji icin tam parametrelerle yeni kayit olusturur.
-     */
+    // Tum bilgileriyle kabin bagaji olusturur.
     public KabinBagaji(String yolcuAdi, String ucusKodu, double agirlikKg, byte oncelikSeviyesi,
                        boolean olcuUygunMu, boolean dizustuVarMi) throws GecersizBagajVerisiException {
         super(yolcuAdi, ucusKodu, agirlikKg, oncelikSeviyesi);
@@ -29,9 +23,7 @@ public class KabinBagaji extends Bagaj {
         this.dizustuVarMi = dizustuVarMi;
     }
 
-    /**
-     * Dosyadan okunan kabin bagajlari icin yapici.
-     */
+    // Dosyadan okunan kabin bagajlari icin yapici.
     public KabinBagaji(String takipNo, String yolcuAdi, String ucusKodu, double agirlikKg,
                        byte oncelikSeviyesi, String konum, String durum, LocalDateTime kayitZamani,
                        boolean olcuUygunMu, boolean dizustuVarMi) throws GecersizBagajVerisiException {

@@ -1,28 +1,14 @@
 package model;
 
-/**
- * Temel ve ekstra agirlik ucreti hesaplanabilen bagaj turleri icin ucretlendirme arayuzu.
- */
+// Bagaj ucret hesabi icin ortak metotlari tanimlayan arayuz.
 public interface Ucretlendirilebilir {
 
-    /**
-     * Bagajin sabit temel islem ucretini hesaplar.
-     *
-     * @return Temel ucret (TL)
-     */
+    // Sabit temel islem ucretini dondurur (TL).
     double temelUcretHesapla();
 
-    /**
-     * Ucretsiz sinir asildiginda olusan ekstra agirlik/hizmet ucretini hesaplar.
-     *
-     * @return Ekstra ucret (TL)
-     */
+    // Sinir asimi ve ek hizmet ucretlerini hesaplar (TL).
     double ekstraAgirlikUcretiHesapla();
 
-    /**
-     * Temel ucret ve ekstra ucretlerin toplamini dondurur.
-     *
-     * @return Toplam ucret (TL)
-     */
+    // Temel ve ekstra ucret toplamini dondurur (TL).
     double toplamUcretGetir();
 }

@@ -3,10 +3,7 @@ package service;
 import java.time.LocalDateTime;
 import model.Bagaj;
 
-/**
- * Yalnizca service paketi icindeki thread ve merkez siniflarin erisebildigi paket-ici (default) kayit sinifi.
- * Dis paketlerin dahili konveyor log yapisina dogrudan bagimlilik kurmasini onlemek icin paket-ici tutulmustur.
- */
+// Yalnizca service paketi icinde kullanilan konveyor hareket kaydi.
 class KonveyorDurumKaydi {
 
     private final String takipNo;

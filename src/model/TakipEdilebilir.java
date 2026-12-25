@@ -1,8 +1,6 @@
 package model;
 
-/**
- * Konveyor ve transfer surecinde konumu/durumu izlenebilen varliklar icin sozlesme.
- */
+// Konveyor asamasinda konumu ve durumu takip edilebilen kayitlar icin arayuz.
 public interface TakipEdilebilir {
 
     String DURUM_KAYIT_ALINDI = "KAYIT_ALINDI";
@@ -15,32 +13,15 @@ public interface TakipEdilebilir {
         "Check-In", "X-Ray Guvenlik", "Ayirma Bandi", "Ucak Yukleme", "Varis Teslim"
     };
 
-    /**
-     * Varligin benzersiz takip kodunu dondurur.
-     *
-     * @return Takip kodu
-     */
+    // Takip kodunu dondurur.
     String getTakipKodu();
 
-    /**
-     * Varligin havalimani icindeki guncel konumunu dondurur.
-     *
-     * @return Anlik konum bilgisi
-     */
+    // Anlik konumu dondurur.
     String anlikKonumGetir();
 
-    /**
-     * Varligin konum ve durum bilgisini gunceller.
-     *
-     * @param yeniKonum Yeni fiziksel konum
-     * @param yeniDurum Yeni durum sabiti
-     */
+    // Konum ve durum bilgisini gunceller.
     void durumGuncelle(String yeniKonum, String yeniDurum);
 
-    /**
-     * Kullaniciya gosterilecek tek satirlik takip ozetini olusturur.
-     *
-     * @return Takip ozet metni
-     */
+    // Tek satirlik takip ozetini dondurur.
     String takipOzetiOlustur();
 }

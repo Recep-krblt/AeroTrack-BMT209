@@ -7,9 +7,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Ic ve dis hat ucuslarinin ortak ozelliklerini ve 2 boyutlu kargo bolmesini yoneten soyut sinif.
- */
+// Ic ve dis hat ucuslari icin ortak alanlar ve 4x5 kargo bolmesi yonetimi.
 public abstract class Ucus {
 
     public static final int KARGO_SATIR = 4;
@@ -31,9 +29,7 @@ public abstract class Ucus {
     private boolean aktifMi;
     private final boolean[][] ucakKargoBolmesi;
 
-    /**
-     * Yeni ucus olusturur ve 2 boyutlu kargo bolme haritasini hazirlar.
-     */
+    // Yeni ucus olusturur ve bos kargo matrisini hazirlar.
     protected Ucus(String ucusKodu, String kalkisHavalimani, String varisHavalimani,
                    LocalDateTime kalkisZamani, short ucusSuresiDk, int kapasite, char terminalKodu)
             throws GecersizBagajVerisiException {
@@ -64,34 +60,24 @@ public abstract class Ucus {
 
     public abstract boolean pasaportKontroluGerekliMi();
 
-    /**
-     * Alt siniflarin kapasite doluluk oranini denetlemesi icin protected dogrulama metodu.
-     */
+    // Mevcut bagaj sayisi kapasiteyi asmiyorsa true doner.
     protected boolean yolcuSayisiDogrula(int mevcutBagajSayisi) {
         return mevcutBagajSayisi < this.kapasite;
     }
 
-    /**
-     * Kalkis zamanina gore check-in isleminin halen acik olup olmadigini kontrol eder.
-     */
+    // Kalkisa 45 dk veya daha fazla varsa check-in acik kabul edilir.
     public boolean checkInAcikMi() {
         LocalDateTime simdi = LocalDateTime.now();
         LocalDateTime kapanis = this.kalkisZamani.minusMinutes(45);
         return simdi.isBefore(kapanis) && this.aktifMi;
     }
 
-    /**
-     * Ucus kalkisina ek saat hesaplamasi yapar (tahmini varis).
-     */
+    // Kalkis zamanina ucus suresini ekleyerek tahmini varisi dondurur.
     public LocalDateTime tahminiVarisZamaniGetir() {
         return this.kalkisZamani.plusMinutes(this.ucusSuresiDk);
     }
 
-    /**
-     * 2 boyutlu ucak kargo bolmesinde bos olan ilk hucreyi synchronized olarak bagaj icin ayirir.
-     *
-     * @return Yerlestirilen hucre etiketi (or: B1-H3) veya doluysa null
-     */
+    // Kargo bolmesinde bos olan ilk hucreyi ayirir; doluysa null doner.
     public synchronized String kargoHucresiAyir() {
         for (int satir = 0; satir < ucakKargoBolmesi.length; satir++) {
             for (int sutun = 0; sutun < ucakKargoBolmesi[satir].length; sutun++) {
@@ -104,12 +90,7 @@ public abstract class Ucus {
         return null;
     }
 
-    /**
-     * Dosyadan yuklenen YUKLENDI kayitlarindaki hucre koordinatini (or: B1-H1) isgal eder.
-     *
-     * @param konumMetni Bagajin kayitli konum metni
-     * @return Hucre isgal edildiyse true
-     */
+    // Dosyadan yuklenen bagajin kayitli hucre etiketini (or: B1-H1) dolu isaretler.
     public synchronized boolean kargoHucresiIsgalEt(String konumMetni) {
         int[] koordinat = hucreKoordinatiCoz(konumMetni);
         if (koordinat == null) {
@@ -119,12 +100,7 @@ public abstract class Ucus {
         return true;
     }
 
-    /**
-     * Silinen yuklu bagajin isgal ettigi hucreyi (or: B1-H1) tekrar bosaltir.
-     *
-     * @param konumMetni Bagajin kayitli konum metni
-     * @return Hucre bosaltildiysa true
-     */
+    // Silinen yuklu bagajin hucre yerini tekrar bosaltir.
     public synchronized boolean kargoHucresiBosalt(String konumMetni) {
         int[] koordinat = hucreKoordinatiCoz(konumMetni);
         if (koordinat == null || !ucakKargoBolmesi[koordinat[0]][koordinat[1]]) {
@@ -159,9 +135,7 @@ public abstract class Ucus {
         return null;
     }
 
-    /**
-     * 2 boyutlu kargo bolmesi doluluk haritasini konsola yazdirir.
-     */
+    // Kargo bolmesi doluluk tablosunu konsola yazdirir.
     public synchronized void kargoHaritasiniYazdir() {
         System.out.println("  Kargo Bolmesi Haritasi (" + this.ucusKodu + "):");
         System.out.print("             ");

@@ -5,38 +5,24 @@ import java.util.LinkedList;
 import java.util.List;
 import model.Bagaj;
 
-/**
- * Sinirli tur parametresi (<T extends Bagaj>) kullanan thread-safe generic transfer kuyrugu.
- *
- * @param <T> Bagaj veya alt siniflarindan biri
- */
+// Bagajlari sirali ve thread-safe tutan transfer kuyrugu.
 public class TransferKuyrugu<T extends Bagaj> {
 
     private final LinkedList<T> kuyruk;
 
-    /**
-     * Bos bir transfer kuyrugu olusturur.
-     */
+    // Bos kuyruk olusturur.
     public TransferKuyrugu() {
         this.kuyruk = new LinkedList<>();
     }
 
-    /**
-     * Kuyrugun sonuna yeni bir bagaj ekler (synchronized).
-     *
-     * @param bagaj Eklenecek bagaj
-     */
+    // Bagaji kuyrugun sonuna ekler.
     public synchronized void ekle(T bagaj) {
         if (bagaj != null) {
             this.kuyruk.addLast(bagaj);
         }
     }
 
-    /**
-     * Kuyrugun basindaki bagaji cikarip dondurur; kuyruk bossa null doner (synchronized).
-     *
-     * @return Siradaki bagaj veya null
-     */
+    // Kuyrugun basindaki bagaji cikarir; bossa null doner.
     public synchronized T siradakiBagajiAl() {
         if (this.kuyruk.isEmpty()) {
             return null;
@@ -44,46 +30,27 @@ public class TransferKuyrugu<T extends Bagaj> {
         return this.kuyruk.removeFirst();
     }
 
-    /**
-     * Kuyruktaki mevcut eleman sayisini dondurur.
-     *
-     * @return Eleman sayisi
-     */
+    // Bekleyen bagaj sayisini dondurur.
     public synchronized int boyut() {
         return this.kuyruk.size();
     }
 
-    /**
-     * Kuyrugun bos olup olmadigini kontrol eder.
-     *
-     * @return Bossa true
-     */
+    // Kuyruk bossa true doner.
     public synchronized boolean bosMu() {
         return this.kuyruk.isEmpty();
     }
 
-    /**
-     * Kuyrugu temizler.
-     */
+    // Kuyruktaki tum elemanlari temizler.
     public synchronized void temizle() {
         this.kuyruk.clear();
     }
 
-    /**
-     * Belirtilen bagaji kuyruktan siler (synchronized).
-     *
-     * @param bagaj Silinecek bagaj
-     * @return Kuyrukta bulunup silindiyse true
-     */
+    // Verilen bagaji kuyruktan siler.
     public synchronized boolean sil(T bagaj) {
         return this.kuyruk.remove(bagaj);
     }
 
-    /**
-     * Kuyrugun anlik kopyasini liste olarak dondurur.
-     *
-     * @return Kuyruk elemanlarinin kopyasi
-     */
+    // Kuyrugun kopyasini liste olarak dondurur.
     public synchronized List<T> anlikGorunumAl() {
         return new ArrayList<>(this.kuyruk);
     }

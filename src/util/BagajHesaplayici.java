@@ -6,10 +6,7 @@ import model.Bagaj;
 import model.TakipEdilebilir;
 import model.Ucus;
 
-/**
- * Bagaj ucretlendirme, bant dagitimi ve istatistik hesaplamalari icin final yardimci sinif.
- * Alt siniflarla hesaplama kurallarinin degistirilmesini onlemek amaciyla final tanimlanmistir.
- */
+// Bagaj ucret hesabi, bant dagitimi ve ortalama hesaplari.
 public final class BagajHesaplayici {
 
     public static final double STANDART_SINIR_KG = Bagaj.STANDART_SINIR_KG;
@@ -18,7 +15,7 @@ public final class BagajHesaplayici {
     public static final double KG_BASI_EK_UCRET = Bagaj.KG_BASI_EK_UCRET;
     public static final double SABIT_ISLEM_UCRETI = Bagaj.SABIT_ISLEM_UCRETI;
 
-    /** Tek boyutlu konveyor bolge dizisi */
+    // Konveyor bolge isimleri
     public static final String[] KONVEYOR_BOLGELERI = TakipEdilebilir.KONVEYOR_BOLGELERI;
 
     private static final double[] ONCELIK_CARPANLARI = new double[5];
@@ -31,27 +28,17 @@ public final class BagajHesaplayici {
     }
 
     private BagajHesaplayici() {
-        // Utility sinifindan nesne uretilmesini engeller
     }
 
-    /**
-     * Verilen sira numarasina gore bagajin yonlendirilecegi konveyor bolgesini mod (%) ile belirler.
-     *
-     * @param siraNo Bagaj sira numarasi
-     * @return Konveyor bolge adi
-     */
+    // Sira numarasina gore bagajin gidecegi bolgeyi secer.
     public static String bantBolgesiSec(int siraNo) {
         int uzunluk = KONVEYOR_BOLGELERI.length;
+        // Negatif sira numaralarinda indeks eksi cikmasin diye
         int indeks = ((siraNo % uzunluk) + uzunluk) % uzunluk;
         return KONVEYOR_BOLGELERI[indeks];
     }
 
-    /**
-     * Oncelik seviyesine gore tarife katsayisini dondurur.
-     *
-     * @param oncelikSeviyesi 1 ile 5 arasi oncelik
-     * @return Carpan degeri
-     */
+    // Oncelik seviyesine (1-5) gore katsayi dondurur.
     public static double oncelikCarpaniGetir(byte oncelikSeviyesi) {
         int indeks = oncelikSeviyesi - 1;
         if (indeks < 0 || indeks >= ONCELIK_CARPANLARI.length) {
@@ -60,13 +47,7 @@ public final class BagajHesaplayici {
         return ONCELIK_CARPANLARI[indeks];
     }
 
-    /**
-     * Ucretsiz sinir asimini hesaplayarak ekstra agirlik ucretini dondurur (overload 1).
-     *
-     * @param agirlikKg Bagaj agirligi
-     * @param sinirKg   Ucretsiz sinir
-     * @return Ekstra ucret (TL)
-     */
+    // Siniri asan agirlik icin ek ucret hesaplar.
     public static double ucretHesapla(double agirlikKg, double sinirKg) {
         if (agirlikKg <= sinirKg) {
             return 0.0;
@@ -75,26 +56,13 @@ public final class BagajHesaplayici {
         return asimKg * KG_BASI_EK_UCRET;
     }
 
-    /**
-     * Carpan uygulayarak ekstra ucret hesaplar (overload 2).
-     *
-     * @param agirlikKg Bagaj agirligi
-     * @param sinirKg   Ucretsiz sinir
-     * @param carpan    Ozel/ucus carpani
-     * @return Carpanli ekstra ucret (TL)
-     */
+    // Ek ucreti verilen carpanla hesaplar.
     public static double ucretHesapla(double agirlikKg, double sinirKg, double carpan) {
         double hamEkstra = ucretHesapla(agirlikKg, sinirKg);
         return hamEkstra * carpan;
     }
 
-    /**
-     * Ucus tipinin bagaj katsayisini da hesaba katarak toplam tahmini ucreti dondurur (overload 3).
-     *
-     * @param bagaj Bagaj nesnesi
-     * @param ucus  Ilgili ucus nesnesi
-     * @return Ucus katsayili toplam ucret
-     */
+    // Ucus tipinin katsayisini uygulayarak tahmini tutar dondurur.
     public static double ucretHesapla(Bagaj bagaj, Ucus ucus) {
         if (bagaj == null) {
             return 0.0;
@@ -104,13 +72,7 @@ public final class BagajHesaplayici {
         return baz * ucusCarpani;
     }
 
-    /**
-     * String veriden guvenli Wrapper donusumu yaparak tam sayi uretir.
-     *
-     * @param metin          Sayisal metin
-     * @param varsayilanDeger Gecersizse donulecek deger
-     * @return Tam sayi degeri
-     */
+    // Metni tam sayiya cevirir; hatada varsayilan degeri doner.
     public static int guvenliIntCevir(String metin, int varsayilanDeger) {
         try {
             Integer sarmalanmis = Integer.valueOf(metin.trim());
@@ -120,12 +82,7 @@ public final class BagajHesaplayici {
         }
     }
 
-    /**
-     * Oncelikli mi metnini Boolean wrapper ile cozer ve implicit/explicit donusum ornegi gosterir.
-     *
-     * @param etiket "EVET" veya "true" gibi metin
-     * @return Boolean sonucu
-     */
+    // "evet", "e" veya "true" degerlerini true olarak dondurur.
     public static boolean evetMiCoz(String etiket) {
         if (etiket == null) {
             return false;
@@ -135,18 +92,13 @@ public final class BagajHesaplayici {
         return sonuc;
     }
 
-    /**
-     * Ust sinirli wildcard (? extends Number) ile sayisal listelerin ortalamasini hesaplar.
-     *
-     * @param sayilar Sayisal deger listesi
-     * @return Ortalama deger
-     */
+    // Sayisal listenin ortalamasini dondurur.
     public static double ortalamaDegerHesapla(List<? extends Number> sayilar) {
         if (sayilar == null || sayilar.isEmpty()) {
             return 0.0;
         }
         double toplam = 0.0;
-        int adet = 0; // implicit int -> double donusumu bolmede kullanilir
+        int adet = 0;
         for (Number n : sayilar) {
             if (n != null) {
                 toplam = toplam + n.doubleValue();
@@ -159,11 +111,7 @@ public final class BagajHesaplayici {
         return toplam / adet;
     }
 
-    /**
-     * Sinirsiz wildcard (?) kullanarak herhangi bir listenin eleman sayisi ve ilk ozetini yazdirir.
-     *
-     * @param kayitlar Herhangi bir turden liste
-     */
+    // Listedeki kayitlari numaralandirarak konsola yazar.
     public static void listeOzetiYazdir(List<?> kayitlar) {
         if (kayitlar == null || kayitlar.isEmpty()) {
             System.out.println("Listede gosterilecek kayit bulunmuyor.");

@@ -3,25 +3,19 @@ package model;
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
 
-/**
- * Standart yolcu bagajini temsil eden alt sinif.
- */
+// Standart yolcu bagaji sinifi.
 public class StandartBagaj extends Bagaj {
 
     private int parcaSayisi;
     private boolean hizliTeslimMi;
 
-    /**
-     * Varsayilan tek parca standart bagaj olusturur (constructor overloading + this()).
-     */
+    // Tek parca, normal teslim standart bagaj olusturur.
     public StandartBagaj(String yolcuAdi, String ucusKodu, double agirlikKg, byte oncelikSeviyesi)
             throws GecersizBagajVerisiException {
         this(yolcuAdi, ucusKodu, agirlikKg, oncelikSeviyesi, 1, false);
     }
 
-    /**
-     * Parca sayisi ve hizli teslim secenegiyle standart bagaj olusturur.
-     */
+    // Parca sayisi ve hizli teslim secenegiyle olusturur.
     public StandartBagaj(String yolcuAdi, String ucusKodu, double agirlikKg, byte oncelikSeviyesi,
                          int parcaSayisi, boolean hizliTeslimMi) throws GecersizBagajVerisiException {
         super(yolcuAdi, ucusKodu, agirlikKg, oncelikSeviyesi);
@@ -29,9 +23,7 @@ public class StandartBagaj extends Bagaj {
         this.hizliTeslimMi = hizliTeslimMi;
     }
 
-    /**
-     * Dosyadan okunan kayitlar icin tam parametreli yapici.
-     */
+    // Dosyadan okunan kayitlar icin yapici.
     public StandartBagaj(String takipNo, String yolcuAdi, String ucusKodu, double agirlikKg,
                          byte oncelikSeviyesi, String konum, String durum, LocalDateTime kayitZamani,
                          int parcaSayisi, boolean hizliTeslimMi) throws GecersizBagajVerisiException {

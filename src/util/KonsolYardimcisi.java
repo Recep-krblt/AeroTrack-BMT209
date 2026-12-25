@@ -6,9 +6,7 @@ import java.util.Map;
 import java.util.Scanner;
 import model.Bagaj;
 
-/**
- * Klavye girdisi dogrulama, duz metin konsol bicimlendirme ve generic listeleme yardimci sinifi.
- */
+// Konsoldan veri okuma ve tablo yazdirma yardimci metotlari.
 public final class KonsolYardimcisi {
 
     private static final String AYRAC = "--------------------------------------------------------------------------------";
@@ -16,9 +14,7 @@ public final class KonsolYardimcisi {
     private KonsolYardimcisi() {
     }
 
-    /**
-     * Duz metin baslik yazdirir.
-     */
+    // Konsola bolum basligi yazdirir.
     public static void baslikYazdir(String baslik) {
         System.out.println("\n" + AYRAC);
         System.out.println("  " + baslik.toUpperCase(Locale.ROOT));
@@ -29,9 +25,7 @@ public final class KonsolYardimcisi {
         System.out.println(AYRAC);
     }
 
-    /**
-     * Sayi beklenen yere harf girildiginde programi sonlandirmadan tekrar giris ister.
-     */
+    // Belirtilen aralikta gecerli tam sayi okur.
     public static int tamSayiOku(Scanner scanner, String mesaj, int min, int max) {
         while (true) {
             System.out.print(mesaj);
@@ -52,9 +46,7 @@ public final class KonsolYardimcisi {
         }
     }
 
-    /**
-     * Ondalikli sayi girdisini guvenli sekilde okur.
-     */
+    // Belirtilen aralikta ondalik sayi okur (virgul veya nokta kabul eder).
     public static double ondalikOku(Scanner scanner, String mesaj, double min, double max) {
         while (true) {
             System.out.print(mesaj);
@@ -75,9 +67,7 @@ public final class KonsolYardimcisi {
         }
     }
 
-    /**
-     * Bos olmayan metin girdisi okur.
-     */
+    // Bos olmayan ve '|' icermeyen metin okur.
     public static String metinOku(Scanner scanner, String mesaj) {
         while (true) {
             System.out.print(mesaj);
@@ -96,9 +86,7 @@ public final class KonsolYardimcisi {
         }
     }
 
-    /**
-     * Evet/Hayir cevabini boolean olarak okur.
-     */
+    // Kullanicidan E/H onayi alir.
     public static boolean evetHayirOku(Scanner scanner, String mesaj) {
         while (true) {
             System.out.print(mesaj + " (E/H): ");
@@ -116,9 +104,7 @@ public final class KonsolYardimcisi {
         }
     }
 
-    /**
-     * Generic metot 1: Sinirli tur parametresiyle (<T extends Bagaj>) bagaj listesini tablo halinde yazdirir.
-     */
+    // Bagaj listesini sutun baslikli tablo olarak yazdirir.
     public static <T extends Bagaj> void listeyiTabloYazdir(List<T> liste) {
         if (liste == null || liste.isEmpty()) {
             System.out.println("Gosterilecek bagaj kaydi bulunamadi.");
@@ -133,9 +119,7 @@ public final class KonsolYardimcisi {
         ayracCiz();
     }
 
-    /**
-     * Generic metot 2: Ic ice haritadaki toplam alt eleman sayisini hesaplar.
-     */
+    // Ucus-bagaj haritasindaki toplam kayit sayisini hesaplar.
     public static <K, V> int icIceHaritaElemanSayisi(Map<K, List<V>> harita) {
         if (harita == null) {
             return 0;

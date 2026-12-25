@@ -4,25 +4,19 @@ import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
 import java.util.Locale;
 
-/**
- * Uluslararasi ucuslari temsil eden alt sinif.
- */
+// Yurt disi ucus sinifi.
 public class DisHatUcusu extends Ucus {
 
     private String gumrukKodu;
 
-    /**
-     * Varsayilan gumruk kodu ile dis hat ucusu olusturur (this() zinciri).
-     */
+    // Varsayilan gumruk kodu ile dis hat ucusu olusturur.
     public DisHatUcusu(String ucusKodu, String kalkisHavalimani, String varisHavalimani,
                        LocalDateTime kalkisZamani, short ucusSuresiDk, int kapasite, char terminalKodu)
             throws GecersizBagajVerisiException {
         this(ucusKodu, kalkisHavalimani, varisHavalimani, kalkisZamani, ucusSuresiDk, kapasite, terminalKodu, "INTL-STD");
     }
 
-    /**
-     * Gumruk kodu belirterek dis hat ucusu olusturur.
-     */
+    // Gumruk kodu belirterek dis hat ucusu olusturur.
     public DisHatUcusu(String ucusKodu, String kalkisHavalimani, String varisHavalimani,
                        LocalDateTime kalkisZamani, short ucusSuresiDk, int kapasite,
                        char terminalKodu, String gumrukKodu) throws GecersizBagajVerisiException {

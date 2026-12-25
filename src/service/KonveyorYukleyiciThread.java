@@ -2,9 +2,7 @@ package service;
 
 import model.Bagaj;
 
-/**
- * Thread sinifini kalitarak ortak transfer kuyrugundan bagajlari ucak kargo bolmesine yukleyen is parcacigi.
- */
+// Ortak kuyruktan bagaj cekip ucus kargo bolmesine yukleyen is parcacigi.
 public class KonveyorYukleyiciThread extends Thread {
 
     private final String bantAdi;
@@ -12,13 +10,7 @@ public class KonveyorYukleyiciThread extends Thread {
     private final HavalimaniMerkezi merkez;
     private int yuklenenSayisi;
 
-    /**
-     * Belirli bir konveyor bandi icin yukleyici thread olusturur.
-     *
-     * @param bantAdi Bant etiketi (or: Bant-1)
-     * @param kuyruk  Ortak generic transfer kuyrugu
-     * @param merkez  Singleton havalimani merkezi
-     */
+    // Bant adi, ortak kuyruk ve merkez nesnesiyle thread olusturur.
     public KonveyorYukleyiciThread(String bantAdi, TransferKuyrugu<Bagaj> kuyruk, HavalimaniMerkezi merkez) {
         super(bantAdi);
         this.bantAdi = bantAdi;

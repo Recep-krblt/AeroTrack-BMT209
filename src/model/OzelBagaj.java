@@ -3,17 +3,13 @@ package model;
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
 
-/**
- * Ek sigorta ve hacim olcumu gerektiren ozel bagaj sinifi (2. seviye kalitim).
- */
+// Ek sigorta ve hacim olcumu gereken ozel bagaj sinifi.
 public class OzelBagaj extends Bagaj {
 
     private double ekSigortaBedeli;
     private float hacimDesi;
 
-    /**
-     * Yeni ozel bagaj kaydi olusturur.
-     */
+    // Yeni ozel bagaj olusturur.
     public OzelBagaj(String yolcuAdi, String ucusKodu, double agirlikKg, byte oncelikSeviyesi,
                      double ekSigortaBedeli, float hacimDesi) throws GecersizBagajVerisiException {
         super(yolcuAdi, ucusKodu, agirlikKg, oncelikSeviyesi);
@@ -21,9 +17,7 @@ public class OzelBagaj extends Bagaj {
         setHacimDesi(hacimDesi);
     }
 
-    /**
-     * Dosyadan okunan ozel bagaj kaydi icin tam parametreli yapici.
-     */
+    // Dosyadan okunan ozel bagaj kaydi icin yapici.
     public OzelBagaj(String takipNo, String yolcuAdi, String ucusKodu, double agirlikKg,
                      byte oncelikSeviyesi, String konum, String durum, LocalDateTime kayitZamani,
                      double ekSigortaBedeli, float hacimDesi) throws GecersizBagajVerisiException {

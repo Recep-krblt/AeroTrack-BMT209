@@ -7,6 +7,7 @@ bin/
 *.zip
 *.rar
 *.log
+*.docx
 .DS_Store
 Thumbs.db
 

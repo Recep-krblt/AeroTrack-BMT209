@@ -6,10 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Tum bagaj turlerinin ortak ozelliklerini ve davranislarini tanimlayan soyut ust sinif.
- * TakipEdilebilir, Ucretlendirilebilir ve Comparable arayuzlerini uygular.
- */
+// Tum bagaj turleri icin ortak alanlari ve temel metotlari tutan ust sinif.
 public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Comparable<Bagaj> {
 
     public static final double MAKS_BAGAJ_AGIRLIGI_KG = 50.0;
@@ -24,7 +21,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
 
     private static int toplamBagajSayaci = 1000;
 
-    // final alan: her bagaj yalnizca olusturuldugunda takip numarasi alir, degistirilemez
+    // Takip numarasi sadece ilk kayitta atanir.
     private final String takipNo;
     private String yolcuAdi;
     private String ucusKodu;
@@ -36,38 +33,19 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
     private final long kayitEpochMs;
     private boolean yuklendiMi;
 
-    /**
-     * Otomatik takip numarasi ile yeni bagaj olusturur (yapici overloading 1).
-     *
-     * @param yolcuAdi        Yolcu adi soyadi
-     * @param ucusKodu        Ucus kodu
-     * @param agirlikKg       Bagaj agirligi (kg)
-     * @param oncelikSeviyesi Oncelik seviyesi (1-5)
-     * @throws GecersizBagajVerisiException Veriler null veya aralik disiysa
-     */
+    // Yeni takip numarasi ureterek bagaj olusturur.
     protected Bagaj(String yolcuAdi, String ucusKodu, double agirlikKg, byte oncelikSeviyesi)
             throws GecersizBagajVerisiException {
         this(yeniTakipNoUret(), yolcuAdi, ucusKodu, agirlikKg, oncelikSeviyesi,
                 KONVEYOR_BOLGELERI[0], DURUM_KAYIT_ALINDI, LocalDateTime.now());
     }
 
-    /**
-     * Tum alanlari belirterek bagaj olusturur (dosyadan yukleme ve alt sinif zinciri icin).
-     *
-     * @param takipNo         Takip numarasi
-     * @param yolcuAdi        Yolcu adi soyadi
-     * @param ucusKodu        Ucus kodu
-     * @param agirlikKg       Bagaj agirligi (kg)
-     * @param oncelikSeviyesi Oncelik seviyesi (1-5)
-     * @param konum           Anlik konum
-     * @param durum           Bagaj durumu
-     * @param kayitZamani     Kayit tarih-saati
-     * @throws GecersizBagajVerisiException Veriler null veya aralik disiysa
-     */
+    // Dosyadan yukleme veya alt siniflar icin tum alanlarla bagaj olusturur.
     protected Bagaj(String takipNo, String yolcuAdi, String ucusKodu, double agirlikKg,
                     byte oncelikSeviyesi, String konum, String durum, LocalDateTime kayitZamani)
             throws GecersizBagajVerisiException {
         metinGuvenligiDogrula(takipNo, "Takip numarasi");
+        // Windows Turkce ayarinda i/I harfleri kaymasin diye ROOT locale
         this.takipNo = takipNo.trim().toUpperCase(Locale.ROOT);
         setYolcuAdi(yolcuAdi);
         setUcusKodu(ucusKodu);
@@ -81,21 +59,13 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         sayacSenkronizeEt(this.takipNo);
     }
 
-    /**
-     * Otomatik artan benzersiz takip numarasi uretir.
-     *
-     * @return BG-XXXX biciminde takip numarasi
-     */
+    // Siradaki BG-XXXX takip numarasini uretir.
     public static synchronized String yeniTakipNoUret() {
         toplamBagajSayaci++;
         return "BG-" + toplamBagajSayaci;
     }
 
-    /**
-     * Toplam olusturulan/yuklenen bagaj sayaci degerini dondurur.
-     *
-     * @return Sayac degeri
-     */
+    // Son uretilen takip sayacini dondurur.
     public static synchronized int getToplamBagajSayaci() {
         return toplamBagajSayaci;
     }
@@ -130,18 +100,10 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         return (agirlikKg - sinirKg) * KG_BASI_EK_UCRET * carpan;
     }
 
-    /**
-     * Bagaj turunun adini dondurur (alt siniflarda ozellestirilir).
-     *
-     * @return Bagaj tur adi
-     */
+    // Bagaj tur adini dondurur.
     public abstract String bagajTurunuGetir();
 
-    /**
-     * Bagaj turune gore ucretsiz agirlik sinirini (kg) dondurur.
-     *
-     * @return Ucretsiz sinir (kg)
-     */
+    // Ture gore ucretsiz agirlik sinirini (kg) dondurur.
     public abstract double ucretsizSinirKgGetir();
 
     @Override
@@ -158,21 +120,12 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         return temelUcretHesapla() + ekstraAgirlikUcretiHesapla();
     }
 
-    /**
-     * Bagajin ucretsiz siniri asip asmadigini dondurur.
-     *
-     * @return Sinir asildiysa true
-     */
+    // Ucretsiz sinir asilmissa true doner.
     public boolean agirlikSiniriniAstiMi() {
         return this.agirlikKg > ucretsizSinirKgGetir();
     }
 
-    /**
-     * Yalnizca alt siniflar ve ayni paketteki siniflarin konum bilgisini bicimlendirmesi icin protected metot.
-     *
-     * @param bolge Ham bolge adi
-     * @return Bicimlenmis konum metni
-     */
+    // Alt siniflarda konum metnini ucus kodu ile birlestirir.
     protected String konumFormatla(String bolge) {
         String temiz = (bolge == null || bolge.trim().isEmpty()) ? "Bilinmeyen Bolge" : bolge.trim();
         return "[" + this.ucusKodu + "] " + temiz;
@@ -180,11 +133,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
 
     // TakipEdilebilir metotlari
 
-    /**
-     * Alt siniflarin takip numarasinin degistirilmesini engellemek icin final tanimlanmistir.
-     *
-     * @return Bagaj takip numarasi
-     */
+    // Takip numarasi degistirilmesin diye final.
     public final String getTakipNo() {
         return this.takipNo;
     }

@@ -3,17 +3,13 @@ package model;
 import exception.GecersizBagajVerisiException;
 import java.time.LocalDateTime;
 
-/**
- * Ozel tasima ve ambalaj gerektiren kirilabilir bagaj sinifi (3. seviye kalitim: Bagaj -> OzelBagaj -> KirilabilirBagaj).
- */
+// Hassas tasima ve ozel ambalaj gerektiren kirilabilir bagaj sinifi.
 public class KirilabilirBagaj extends OzelBagaj {
 
     private static final double KIRILABILIR_ELLECLEME_UCRETI = 180.0;
     private boolean ozelAmbalajGerekliMi;
 
-    /**
-     * Yeni kirilabilir bagaj olusturur.
-     */
+    // Yeni kirilabilir bagaj olusturur.
     public KirilabilirBagaj(String yolcuAdi, String ucusKodu, double agirlikKg, byte oncelikSeviyesi,
                             double ekSigortaBedeli, float hacimDesi, boolean ozelAmbalajGerekliMi)
             throws GecersizBagajVerisiException {
@@ -21,9 +17,7 @@ public class KirilabilirBagaj extends OzelBagaj {
         this.ozelAmbalajGerekliMi = ozelAmbalajGerekliMi;
     }
 
-    /**
-     * Dosyadan okunan kirilabilir bagaj kaydi icin tam parametreli yapici.
-     */
+    // Dosyadan okunan kirilabilir bagaj kaydi icin yapici.
     public KirilabilirBagaj(String takipNo, String yolcuAdi, String ucusKodu, double agirlikKg,
                             byte oncelikSeviyesi, String konum, String durum, LocalDateTime kayitZamani,
                             double ekSigortaBedeli, float hacimDesi, boolean ozelAmbalajGerekliMi)
@@ -38,9 +32,7 @@ public class KirilabilirBagaj extends OzelBagaj {
         return "Kirilabilir";
     }
 
-    /**
-     * Ust sinifin ekstra ucret hesabini super ile cagirarak kirilabilir ellecleme ve ambalaj bedelini ekler.
-     */
+    // OzelBagaj hesabinin ustune ellecleme ve ambalaj bedelini ekler.
     @Override
     public double ekstraAgirlikUcretiHesapla() {
         double ustSinifEkstra = super.ekstraAgirlikUcretiHesapla();

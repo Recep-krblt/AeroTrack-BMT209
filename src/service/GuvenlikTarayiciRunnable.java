@@ -3,9 +3,7 @@ package service;
 import java.util.List;
 import model.Bagaj;
 
-/**
- * Runnable arayuzunu uygulayarak bagajlarin guvenlik ve X-Ray taramasini es zamanli gerceklestiren gorev.
- */
+// Bagajlari X-Ray guvenlik taramasindan geciren gorev.
 public class GuvenlikTarayiciRunnable implements Runnable {
 
     private final String tarayiciAdi;
@@ -13,13 +11,7 @@ public class GuvenlikTarayiciRunnable implements Runnable {
     private final HavalimaniMerkezi merkez;
     private int tarananSayisi;
 
-    /**
-     * Guvenlik tarayici gorevi olusturur.
-     *
-     * @param tarayiciAdi  Tarayici birimi adi
-     * @param bagajListesi Taranacak bagajlarin kopya listesi
-     * @param merkez       Singleton havalimani merkezi
-     */
+    // Tarayici adini, taranacak listeyi ve merkez referansini alir.
     public GuvenlikTarayiciRunnable(String tarayiciAdi, List<Bagaj> bagajListesi, HavalimaniMerkezi merkez) {
         this.tarayiciAdi = tarayiciAdi;
         this.bagajListesi = bagajListesi;
