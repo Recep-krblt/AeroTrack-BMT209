@@ -21,6 +21,7 @@ Thumbs.db
 # Ders yönergeleri, test ve teslim belgeleri (depoda tutulmaz)
 00_Yonergeler/
 01_Rapor_ve_Sunum/
+Teslim_Edilecekler/
 test/
 *.pdf
 *.pptx
