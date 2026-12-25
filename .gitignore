@@ -18,10 +18,10 @@ Thumbs.db
 .classpath
 .project
 
-# Ders yönergeleri ve teslim belgeleri (depoda tutulmaz)
+# Ders yönergeleri, test ve teslim belgeleri (depoda tutulmaz)
 00_Yonergeler/
 01_Rapor_ve_Sunum/
+test/
 *.pdf
 *.pptx
 *.docx
-bak içine .txt
