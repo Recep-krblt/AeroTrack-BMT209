@@ -178,7 +178,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         return "[" + this.ucusKodu + "] " + temiz;
     }
 
-    // --- TakipEdilebilir metotlari ---
+    // TakipEdilebilir metotlari
 
     /**
      * Alt siniflarin takip numarasinin degistirilmesini engellemek icin final tanimlanmistir.
@@ -223,7 +223,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
                 anlikKonumGetir(), this.kayitZamani.format(TARIH_FORMATI));
     }
 
-    // --- Getter ve Dogrulamali Setter Metotlari ---
+    // Getter ve setter metotlari
 
     public String getYolcuAdi() {
         return this.yolcuAdi;

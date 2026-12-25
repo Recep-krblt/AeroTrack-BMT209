@@ -42,7 +42,7 @@ public class AeroTrackTestRunner {
         testEqualsHashCodeVeSiralama();
         testTransferKuyruguVeEsZamanliYukleme();
         testDosyaOkumaYazmaRoundTrip();
-        testCerrahRegresyonSinirlari();
+        testSinirVeRegresyonKontrolleri();
 
         System.out.println("\n=== TEST OZETI ===");
         System.out.println("Gecen: " + gecen + ", Basarisiz: " + kalan);
@@ -180,7 +180,7 @@ public class AeroTrackTestRunner {
         geciciRapor.delete();
     }
 
-    private static void testCerrahRegresyonSinirlari() throws Exception {
+    private static void testSinirVeRegresyonKontrolleri() throws Exception {
         // 1. tr-TR Locale test
         Locale onceki = Locale.getDefault();
         try {
