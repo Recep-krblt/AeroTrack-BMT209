@@ -11,6 +11,7 @@ public final class KonsolYardimcisi {
 
     private static final String AYRAC = "--------------------------------------------------------------------------------";
 
+    // Yardimci siniftan nesne uretilmesin diye private yapici.
     private KonsolYardimcisi() {
     }
 
@@ -21,6 +22,7 @@ public final class KonsolYardimcisi {
         System.out.println(AYRAC);
     }
 
+    // Konsola standart ayirici cizgi basar.
     public static void ayracCiz() {
         System.out.println(AYRAC);
     }

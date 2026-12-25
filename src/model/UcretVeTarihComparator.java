@@ -5,6 +5,7 @@ import java.util.Comparator;
 // Bagajlari once ucrete (azalan), esitlikte kayit zamanina gore siralar.
 public class UcretVeTarihComparator implements Comparator<Bagaj> {
 
+    // Iki bagaji ucrete gore azalan, esitlikte kayit zamani ve takip nosuna gore siralar.
     @Override
     public int compare(Bagaj b1, Bagaj b2) {
         if (b1 == b2) {

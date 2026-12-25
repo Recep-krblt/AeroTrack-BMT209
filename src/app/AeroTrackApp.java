@@ -31,6 +31,7 @@ public class AeroTrackApp {
 
     private static final HavalimaniMerkezi MERKEZ = HavalimaniMerkezi.getInstance();
 
+    // Programin baslangic noktasi; verileri yukleyip menuyu acar.
     public static void main(String[] args) {
         verileriBaslangictaYukle();
         try (Scanner scanner = new Scanner(System.in, "UTF-8")) {
@@ -38,6 +39,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Acilista ucus ve bagaj dosyalarini okur.
     private static void verileriBaslangictaYukle() {
         try {
             DosyaIslemleri.tumVerileriYukle(MERKEZ);
@@ -48,6 +50,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Cikis secilene kadar ana menuyu dondurur.
     private static void menuyuCalistir(Scanner scanner) {
         int secim;
         do {
@@ -109,6 +112,7 @@ public class AeroTrackApp {
         } while (secim != 0);
     }
 
+    // Kullanicidan bilgileri alip ic veya dis hat ucusu ekler.
     private static void yeniUcusTanimla(Scanner scanner) {
         KonsolYardimcisi.baslikYazdir("Yeni Ucus Tanimlama");
         try {
@@ -140,6 +144,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Ucus listesini ve istenirse 2D kargo haritasini yazdirir.
     private static void ucuslariListele(Scanner scanner) {
         KonsolYardimcisi.baslikYazdir("Aktif Ucuslar ve Kargo Bolmeleri");
         List<Ucus> ucuslar = MERKEZ.getUcuslar();
@@ -166,6 +171,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Secilen turde yeni yolcu bagaji olusturup kaydeder.
     private static void yeniBagajKaydi(Scanner scanner) {
         KonsolYardimcisi.baslikYazdir("Yeni Yolcu ve Bagaj Kaydi");
         if (MERKEZ.getUcuslar().isEmpty()) {
@@ -222,6 +228,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Takip no ile bagaj ucret dokumunu ve alt tur detayini gosterir.
     private static void polimorfikUcretIncele(Scanner scanner) {
         KonsolYardimcisi.baslikYazdir("Ekstra Bagaj Ucreti ve Bagaj Detayi");
         String takipNo = KonsolYardimcisi.metinOku(scanner, "Takip Numarasi (or: BG-1001): ");
@@ -263,6 +270,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Takip no veya yolcu/ucus bilgisiyle bagaj sorgular.
     private static void takipNumarasiSorgula(Scanner scanner) {
         KonsolYardimcisi.baslikYazdir("Bagaj Durum ve Konum Sorgulama");
         int mod = KonsolYardimcisi.tamSayiOku(scanner, "Arama Sekli (1: Takip No, 2: Yolcu Adi/Ucus): ", 1, 2);
@@ -285,6 +293,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Secilen olcute gore bagajlari siralayip tablo olarak yazar.
     private static void bagajlariSiralaListele(Scanner scanner) {
         KonsolYardimcisi.baslikYazdir("Bagaj Siralama Secenekleri");
         System.out.println("1. Dogal Siralama (Comparable: Ucus Kodu -> Takip No)");
@@ -301,6 +310,7 @@ public class AeroTrackApp {
         } else if (olcut == 4) {
             // Yolcu adina gore karsilastirma
             comparator = new Comparator<Bagaj>() {
+                // Yolcu adina gore, esitlikte takip nosuna gore karsilastirir.
                 @Override
                 public int compare(Bagaj b1, Bagaj b2) {
                     int adFarki = b1.getYolcuAdi().compareToIgnoreCase(b2.getYolcuAdi());
@@ -315,6 +325,7 @@ public class AeroTrackApp {
         KonsolYardimcisi.listeyiTabloYazdir(sirali);
     }
 
+    // Es zamanli tarama ve yukleme simulasyonunu calistirip son loglari yazar.
     private static void simulasyonuCalistir() {
         KonsolYardimcisi.baslikYazdir("Es Zamanli Konveyor & Ucak Yukleme Simulasyonu");
         int yuklenen = MERKEZ.transferSimulasyonuBaslat();
@@ -331,6 +342,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Genel istatistik, ortalamalar ve 30 gunluk ucus ozetini gosterir.
     private static void istatistikVeRaporGoster() {
         KonsolYardimcisi.baslikYazdir("Sistem Istatistikleri ve Map Dagilimi");
         System.out.println(MERKEZ.istatistikOlustur());
@@ -361,6 +373,7 @@ public class AeroTrackApp {
         BagajHesaplayici.listeOzetiYazdir(yakinUcuslar);
     }
 
+    // Bagaj agirligini gunceller, kaydi siler veya dosyalara kaydeder.
     private static void bagajGuncelleVeyaSil(Scanner scanner) {
         KonsolYardimcisi.baslikYazdir("Bagaj Guncelleme / Silme ve Kaydetme");
         System.out.println("1. Bagaj Agirligini Guncelle");
@@ -390,6 +403,7 @@ public class AeroTrackApp {
         }
     }
 
+    // Verileri ve gun sonu raporunu kaydedip programdan cikar.
     private static void gunSonuKaydetVeCik() {
         try {
             DosyaIslemleri.tumVerileriKaydet(MERKEZ);

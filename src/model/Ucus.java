@@ -50,14 +50,18 @@ public abstract class Ucus {
         toplamUcusSayaci++;
     }
 
+    // Toplam olusturulan ucus sayisini dondurur.
     public static int getToplamUcusSayaci() {
         return toplamUcusSayaci;
     }
 
+    // Ucus tip adini (Ic Hat / Dis Hat) dondurur.
     public abstract String ucusTipiGetir();
 
+    // Ucus tipine gore bagaj ucret katsayisini dondurur.
     public abstract double bagajKatsayisiGetir();
 
+    // Pasaport kontrolu gerekip gerekmedigini belirtir.
     public abstract boolean pasaportKontroluGerekliMi();
 
     // Mevcut bagaj sayisi kapasiteyi asmiyorsa true doner.
@@ -110,6 +114,7 @@ public abstract class Ucus {
         return true;
     }
 
+    // Konum metnindeki Bx-Hy etiketini satir ve sutun indeksine cevirir.
     private int[] hucreKoordinatiCoz(String konumMetni) {
         if (konumMetni == null) {
             return null;
@@ -152,6 +157,7 @@ public abstract class Ucus {
         }
     }
 
+    // Kargo bolmesindeki dolu hucre sayisini dondurur.
     public synchronized int doluKargoHucreSayisi() {
         int sayac = 0;
         for (int i = 0; i < ucakKargoBolmesi.length; i++) {
@@ -164,14 +170,17 @@ public abstract class Ucus {
         return sayac;
     }
 
+    // Ucus kodunu dondurur.
     public String getUcusKodu() {
         return this.ucusKodu;
     }
 
+    // Kalkis havalimani kodunu dondurur.
     public String getKalkisHavalimani() {
         return this.kalkisHavalimani;
     }
 
+    // Kalkis havalimani kodunu dogrulayip buyuk harfle kaydeder.
     public void setKalkisHavalimani(String kalkisHavalimani) throws GecersizBagajVerisiException {
         Bagaj.metinGuvenligiDogrula(kalkisHavalimani, "Kalkis havalimani");
         if (kalkisHavalimani.trim().length() < 3) {
@@ -180,10 +189,12 @@ public abstract class Ucus {
         this.kalkisHavalimani = kalkisHavalimani.trim().toUpperCase(Locale.ROOT);
     }
 
+    // Varis havalimani kodunu dondurur.
     public String getVarisHavalimani() {
         return this.varisHavalimani;
     }
 
+    // Varis havalimani kodunu dogrulayip buyuk harfle kaydeder.
     public void setVarisHavalimani(String varisHavalimani) throws GecersizBagajVerisiException {
         Bagaj.metinGuvenligiDogrula(varisHavalimani, "Varis havalimani");
         if (varisHavalimani.trim().length() < 3) {
@@ -192,10 +203,12 @@ public abstract class Ucus {
         this.varisHavalimani = varisHavalimani.trim().toUpperCase(Locale.ROOT);
     }
 
+    // Planlanan kalkis tarih-saatini dondurur.
     public LocalDateTime getKalkisZamani() {
         return this.kalkisZamani;
     }
 
+    // Kalkis zamanini ve buna bagli ucus tarihini gunceller.
     public void setKalkisZamani(LocalDateTime kalkisZamani) {
         if (kalkisZamani != null) {
             this.kalkisZamani = kalkisZamani;
@@ -203,14 +216,17 @@ public abstract class Ucus {
         }
     }
 
+    // Ucusun yalnizca tarih kismini dondurur.
     public LocalDate getUcusTarihi() {
         return this.ucusTarihi;
     }
 
+    // Ucus suresini dakika olarak dondurur.
     public short getUcusSuresiDk() {
         return this.ucusSuresiDk;
     }
 
+    // Ucus suresini 1-1500 dk araliginda dogrulayip atar.
     public void setUcusSuresiDk(short ucusSuresiDk) throws GecersizBagajVerisiException {
         if (ucusSuresiDk <= 0 || ucusSuresiDk > 1500) {
             throw new GecersizBagajVerisiException("Ucus suresi 1 ile 1500 dakika arasinda olmalidir.");
@@ -218,10 +234,12 @@ public abstract class Ucus {
         this.ucusSuresiDk = ucusSuresiDk;
     }
 
+    // Yolcu kapasitesini dondurur.
     public int getKapasite() {
         return this.kapasite;
     }
 
+    // Yolcu kapasitesini 10-600 araliginda dogrulayip atar.
     public void setKapasite(int kapasite) throws GecersizBagajVerisiException {
         if (kapasite < 10 || kapasite > 600) {
             throw new GecersizBagajVerisiException("Ucus kapasitesi 10 ile 600 arasinda olmalidir.");
@@ -229,10 +247,12 @@ public abstract class Ucus {
         this.kapasite = kapasite;
     }
 
+    // Terminal harfini dondurur.
     public char getTerminalKodu() {
         return this.terminalKodu;
     }
 
+    // Terminal kodunun A-Z arasi bir harf oldugunu kontrol edip atar.
     public void setTerminalKodu(char terminalKodu) throws GecersizBagajVerisiException {
         char buyuk = Character.toUpperCase(terminalKodu);
         if (buyuk < 'A' || buyuk > 'Z') {
@@ -241,14 +261,17 @@ public abstract class Ucus {
         this.terminalKodu = buyuk;
     }
 
+    // Ucusun aktif olup olmadigini dondurur.
     public boolean isAktifMi() {
         return this.aktifMi;
     }
 
+    // Ucusun aktiflik durumunu gunceller.
     public void setAktifMi(boolean aktifMi) {
         this.aktifMi = aktifMi;
     }
 
+    // Ucus koduna gore esitlik kontrolu yapar.
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -261,11 +284,13 @@ public abstract class Ucus {
         return Objects.equals(this.ucusKodu, diger.ucusKodu);
     }
 
+    // Ucus kodundan hash kodu uretir.
     @Override
     public int hashCode() {
         return Objects.hash(this.ucusKodu);
     }
 
+    // Ucus ozetini tablo satiri biciminde dondurur.
     @Override
     public String toString() {
         return String.format("%-7s | %-7s | %s -> %-3s | %-16s | %4d dk | %-4c | %2d/%-2d",

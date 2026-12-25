@@ -19,6 +19,7 @@ public class GuvenlikTarayiciRunnable implements Runnable {
         this.tarananSayisi = 0;
     }
 
+    // Listedeki bagajlari sirayla X-Ray taramasindan gecirir.
     @Override
     public void run() {
         for (Bagaj bagaj : this.bagajListesi) {
@@ -36,6 +37,7 @@ public class GuvenlikTarayiciRunnable implements Runnable {
         }
     }
 
+    // Bu gorevde taranan bagaj sayisini dondurur.
     public int getTarananSayisi() {
         return this.tarananSayisi;
     }

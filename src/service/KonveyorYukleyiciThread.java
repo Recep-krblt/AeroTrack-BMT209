@@ -19,6 +19,7 @@ public class KonveyorYukleyiciThread extends Thread {
         this.yuklenenSayisi = 0;
     }
 
+    // Kuyruk bosalana kadar bagaj alip ucusa yukler.
     @Override
     public void run() {
         while (true) {
@@ -38,6 +39,7 @@ public class KonveyorYukleyiciThread extends Thread {
         }
     }
 
+    // Bu bandin yukledigi bagaj sayisini dondurur.
     public int getYuklenenSayisi() {
         return this.yuklenenSayisi;
     }

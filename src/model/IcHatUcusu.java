@@ -23,29 +23,35 @@ public class IcHatUcusu extends Ucus {
         this.hizliCheckInVarMi = hizliCheckInVarMi;
     }
 
+    // Ucus tipini "Ic Hat" olarak dondurur.
     @Override
     public String ucusTipiGetir() {
         return "Ic Hat";
     }
 
+    // Ic hat bagaj katsayisini dondurur.
     @Override
     public double bagajKatsayisiGetir() {
         return 1.0;
     }
 
+    // Ic hat ucuslarda pasaport kontrolu gerekmedigini bildirir.
     @Override
     public boolean pasaportKontroluGerekliMi() {
         return false;
     }
 
+    // Hizli check-in hizmeti olup olmadigini dondurur.
     public boolean isHizliCheckInVarMi() {
         return this.hizliCheckInVarMi;
     }
 
+    // Hizli check-in durumunu gunceller.
     public void setHizliCheckInVarMi(boolean hizliCheckInVarMi) {
         this.hizliCheckInVarMi = hizliCheckInVarMi;
     }
 
+    // Hizli check-in bilgisiyle birlikte ucus satirini dondurur.
     @Override
     public String toString() {
         return super.toString() + " | Hizli Check-In:" + (this.hizliCheckInVarMi ? "Var" : "Yok");

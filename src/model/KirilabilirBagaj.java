@@ -27,6 +27,7 @@ public class KirilabilirBagaj extends OzelBagaj {
         this.ozelAmbalajGerekliMi = ozelAmbalajGerekliMi;
     }
 
+    // Bagaj tur adini "Kirilabilir" olarak dondurur.
     @Override
     public String bagajTurunuGetir() {
         return "Kirilabilir";
@@ -40,14 +41,17 @@ public class KirilabilirBagaj extends OzelBagaj {
         return ustSinifEkstra + KIRILABILIR_ELLECLEME_UCRETI + ambalajUcreti;
     }
 
+    // Ozel koruma ambalaji gerekip gerekmedigini dondurur.
     public boolean isOzelAmbalajGerekliMi() {
         return this.ozelAmbalajGerekliMi;
     }
 
+    // Ozel ambalaj tercihini gunceller.
     public void setOzelAmbalajGerekliMi(boolean ozelAmbalajGerekliMi) {
         this.ozelAmbalajGerekliMi = ozelAmbalajGerekliMi;
     }
 
+    // Kirilabilir etiketiyle bagaj satirini dondurur.
     @Override
     public String toString() {
         return super.toString() + " | [KIRILABILIR" + (this.ozelAmbalajGerekliMi ? "+Ambalaj" : "") + "]";

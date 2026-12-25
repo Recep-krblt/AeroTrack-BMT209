@@ -27,6 +27,7 @@ public final class BagajHesaplayici {
         }
     }
 
+    // Yardimci siniftan nesne uretilmesin diye private yapici.
     private BagajHesaplayici() {
     }
 

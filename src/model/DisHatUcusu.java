@@ -24,30 +24,36 @@ public class DisHatUcusu extends Ucus {
         setGumrukKodu(gumrukKodu);
     }
 
+    // Ucus tipini "Dis Hat" olarak dondurur.
     @Override
     public String ucusTipiGetir() {
         return "Dis Hat";
     }
 
+    // Dis hat bagaj katsayisini dondurur.
     @Override
     public double bagajKatsayisiGetir() {
         return 1.35;
     }
 
+    // Dis hat ucuslarda pasaport kontrolu gerektigini bildirir.
     @Override
     public boolean pasaportKontroluGerekliMi() {
         return true;
     }
 
+    // Gumruk kodunu dondurur.
     public String getGumrukKodu() {
         return this.gumrukKodu;
     }
 
+    // Gumruk kodunu dogrulayip buyuk harfle atar.
     public void setGumrukKodu(String gumrukKodu) throws GecersizBagajVerisiException {
         Bagaj.metinGuvenligiDogrula(gumrukKodu, "Gumruk kodu");
         this.gumrukKodu = gumrukKodu.trim().toUpperCase(Locale.ROOT);
     }
 
+    // Dis hat bilgisiyle birlikte ucus satirini dondurur.
     @Override
     public String toString() {
         return super.toString() + " | Pasaport:Gerekli | Gumruk:" + this.gumrukKodu;

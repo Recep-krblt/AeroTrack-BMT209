@@ -29,6 +29,7 @@ public class HavalimaniMerkezi {
     private final List<KonveyorDurumKaydi> dahiliLoglar;
     private final Object simulasyonKilidi;
 
+    // Disaridan yeni ornek olusturulmasin diye private yapici.
     private HavalimaniMerkezi() {
         this.ucuslar = new ArrayList<>();
         this.tumBagajlar = new ArrayList<>();
@@ -53,19 +54,23 @@ public class HavalimaniMerkezi {
         private final int yuklenenAdet;
         private final double toplamAgirlikKg;
 
+        // Yuklenen adet ve toplam agirlik degerlerini atar.
         public KonveyorIstatistik(int yuklenenAdet, double toplamAgirlikKg) {
             this.yuklenenAdet = yuklenenAdet;
             this.toplamAgirlikKg = toplamAgirlikKg;
         }
 
+        // Yuklenen toplam bagaj sayisini dondurur.
         public int getYuklenenAdet() {
             return this.yuklenenAdet;
         }
 
+        // Yuklenen bagajlarin toplam agirligini dondurur.
         public double getToplamAgirlikKg() {
             return this.toplamAgirlikKg;
         }
 
+        // Istatistik ozetini tek satir olarak dondurur.
         @Override
         public String toString() {
             return String.format("Yuklenen: %d bagaj | Toplam Agirlik: %.2f kg",
@@ -318,6 +323,7 @@ public class HavalimaniMerkezi {
         return sb.toString();
     }
 
+    // Yuklenmis bagajlarin adet ve agirlik ozetini hesaplar.
     public synchronized KonveyorIstatistik istatistikOlustur() {
         int yuklenen = 0;
         double agirlik = 0.0;
@@ -330,14 +336,17 @@ public class HavalimaniMerkezi {
         return new KonveyorIstatistik(yuklenen, agirlik);
     }
 
+    // Kayitli ucus listesinin kopyasini dondurur.
     public synchronized List<Ucus> getUcuslar() {
         return new ArrayList<>(this.ucuslar);
     }
 
+    // Tum bagaj listesinin kopyasini dondurur.
     public synchronized List<Bagaj> getTumBagajlar() {
         return new ArrayList<>(this.tumBagajlar);
     }
 
+    // Ucus-bagaj haritasinin bagimsiz bir kopyasini dondurur.
     public synchronized Map<String, List<Bagaj>> getUcusBagajHaritasi() {
         Map<String, List<Bagaj>> kopya = new HashMap<>();
         for (Map.Entry<String, List<Bagaj>> girdi : this.ucusBagajHaritasi.entrySet()) {
@@ -346,6 +355,7 @@ public class HavalimaniMerkezi {
         return kopya;
     }
 
+    // Konveyor hareket loglarini metin listesi olarak dondurur.
     public synchronized List<String> getSonLoglar() {
         List<String> metinler = new ArrayList<>();
         for (KonveyorDurumKaydi kayit : this.dahiliLoglar) {
@@ -354,6 +364,7 @@ public class HavalimaniMerkezi {
         return metinler;
     }
 
+    // Bellekteki tum kayitlari ve kuyrugu temizler.
     public synchronized void verileriSifirla() {
         this.ucuslar.clear();
         this.tumBagajlar.clear();

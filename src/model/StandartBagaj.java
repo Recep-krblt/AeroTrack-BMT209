@@ -32,16 +32,19 @@ public class StandartBagaj extends Bagaj {
         this.hizliTeslimMi = hizliTeslimMi;
     }
 
+    // Bagaj tur adini "Standart" olarak dondurur.
     @Override
     public String bagajTurunuGetir() {
         return "Standart";
     }
 
+    // Standart bagaj ucretsiz agirlik sinirini dondurur.
     @Override
     public double ucretsizSinirKgGetir() {
         return STANDART_SINIR_KG;
     }
 
+    // Agirlik asimi ve varsa hizli teslim ucretini hesaplar.
     @Override
     public double ekstraAgirlikUcretiHesapla() {
         double agirlikUcreti = ekstraAgirlikHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.0);
@@ -49,10 +52,12 @@ public class StandartBagaj extends Bagaj {
         return agirlikUcreti + hizliTeslimBedeli;
     }
 
+    // Bagaj parca sayisini dondurur.
     public int getParcaSayisi() {
         return this.parcaSayisi;
     }
 
+    // Parca sayisini 1-10 araliginda dogrulayip atar.
     public void setParcaSayisi(int parcaSayisi) throws GecersizBagajVerisiException {
         if (parcaSayisi < 1 || parcaSayisi > 10) {
             throw new GecersizBagajVerisiException("Parca sayisi 1 ile 10 arasinda olmalidir.");
@@ -60,14 +65,17 @@ public class StandartBagaj extends Bagaj {
         this.parcaSayisi = parcaSayisi;
     }
 
+    // Hizli teslimat secili mi dondurur.
     public boolean isHizliTeslimMi() {
         return this.hizliTeslimMi;
     }
 
+    // Hizli teslimat secenegini gunceller.
     public void setHizliTeslimMi(boolean hizliTeslimMi) {
         this.hizliTeslimMi = hizliTeslimMi;
     }
 
+    // Parca sayisi ve teslim etiketiyle bagaj satirini dondurur.
     @Override
     public String toString() {
         return super.toString() + " | Parca:" + this.parcaSayisi

@@ -70,6 +70,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         return toplamBagajSayaci;
     }
 
+    // Dosyadan gelen takip numarasina gore otomatik sayaci ileri ceker.
     private static synchronized void sayacSenkronizeEt(String mevcutTakipNo) {
         if (mevcutTakipNo.startsWith("BG-") && mevcutTakipNo.length() > 3) {
             try {
@@ -83,6 +84,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         }
     }
 
+    // Metin alanlarinin bos veya '|' icerip icermedigini kontrol eder.
     protected static void metinGuvenligiDogrula(String deger, String alanAdi)
             throws GecersizBagajVerisiException {
         if (deger == null || deger.trim().isEmpty()) {
@@ -93,6 +95,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         }
     }
 
+    // Siniri asan agirlik icin carpanli ekstra ucreti hesaplar.
     protected static double ekstraAgirlikHesapla(double agirlikKg, double sinirKg, double carpan) {
         if (agirlikKg <= sinirKg) {
             return 0.0;
@@ -106,15 +109,18 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
     // Ture gore ucretsiz agirlik sinirini (kg) dondurur.
     public abstract double ucretsizSinirKgGetir();
 
+    // Alt siniflara gore ekstra agirlik ve ek hizmet ucretini hesaplar.
     @Override
     public abstract double ekstraAgirlikUcretiHesapla();
 
+    // Oncelik carpanina gore sabit temel islem ucretini dondurur.
     @Override
     public double temelUcretHesapla() {
         double carpan = 1.0 + ((this.oncelikSeviyesi - 1) * 0.10);
         return SABIT_ISLEM_UCRETI * carpan;
     }
 
+    // Temel ucret ile ekstra ucret toplamini dondurur.
     @Override
     public double toplamUcretGetir() {
         return temelUcretHesapla() + ekstraAgirlikUcretiHesapla();
@@ -138,16 +144,19 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         return this.takipNo;
     }
 
+    // Interface icin bagajin takip kodunu dondurur.
     @Override
     public String getTakipKodu() {
         return this.takipNo;
     }
 
+    // Bagajin ucus koduyla bicimlenmis anlik konumunu dondurur.
     @Override
     public synchronized String anlikKonumGetir() {
         return konumFormatla(this.konum);
     }
 
+    // Gecerliyse konum ve durum bilgisini gunceller.
     @Override
     public synchronized void durumGuncelle(String yeniKonum, String yeniDurum) {
         if (yeniKonum != null && !yeniKonum.trim().isEmpty()
@@ -161,10 +170,12 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         yuklenmeDurumunuGuncelle();
     }
 
+    // Durum metnine gore yuklendiMi bayragini esitler.
     private void yuklenmeDurumunuGuncelle() {
         this.yuklendiMi = DURUM_YUKLENDI.equals(this.durum) || DURUM_TESLIM_EDILDI.equals(this.durum);
     }
 
+    // Bagajin tek satirlik takip ozetini uretir.
     @Override
     public synchronized String takipOzetiOlustur() {
         return String.format("%s | %s | Yolcu: %s | Durum: %s | Konum: %s | Kayit: %s",
@@ -174,10 +185,12 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
 
     // Getter ve setter metotlari
 
+    // Yolcu adini dondurur.
     public String getYolcuAdi() {
         return this.yolcuAdi;
     }
 
+    // Yolcu adini dogrulayip kaydeder.
     public void setYolcuAdi(String yolcuAdi) throws GecersizBagajVerisiException {
         metinGuvenligiDogrula(yolcuAdi, "Yolcu adi");
         if (yolcuAdi.trim().length() < 2) {
@@ -186,10 +199,12 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         this.yolcuAdi = yolcuAdi.trim();
     }
 
+    // Bagajin bagli oldugu ucus kodunu dondurur.
     public String getUcusKodu() {
         return this.ucusKodu;
     }
 
+    // Ucus kodunu dogrulayip buyuk harfle kaydeder.
     public void setUcusKodu(String ucusKodu) throws GecersizBagajVerisiException {
         metinGuvenligiDogrula(ucusKodu, "Ucus kodu");
         if (ucusKodu.trim().length() < 3) {
@@ -198,10 +213,12 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         this.ucusKodu = ucusKodu.trim().toUpperCase(Locale.ROOT);
     }
 
+    // Bagaj agirligini (kg) dondurur.
     public double getAgirlikKg() {
         return this.agirlikKg;
     }
 
+    // Agirligin sonlu ve izin verilen aralikta oldugunu kontrol edip atar.
     public void setAgirlikKg(double agirlikKg) throws GecersizBagajVerisiException {
         if (!Double.isFinite(agirlikKg) || agirlikKg <= 0.0 || agirlikKg > MAKS_BAGAJ_AGIRLIGI_KG) {
             throw new GecersizBagajVerisiException(
@@ -210,10 +227,12 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         this.agirlikKg = agirlikKg;
     }
 
+    // Oncelik seviyesini (1-5) dondurur.
     public byte getOncelikSeviyesi() {
         return this.oncelikSeviyesi;
     }
 
+    // Oncelik seviyesini 1-5 araliginda dogrulayip atar.
     public void setOncelikSeviyesi(byte oncelikSeviyesi) throws GecersizBagajVerisiException {
         if (oncelikSeviyesi < 1 || oncelikSeviyesi > 5) {
             throw new GecersizBagajVerisiException("Oncelik seviyesi 1 ile 5 arasinda olmalidir.");
@@ -221,43 +240,52 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         this.oncelikSeviyesi = oncelikSeviyesi;
     }
 
+    // Bagajin ham konum bilgisini dondurur.
     public synchronized String getKonum() {
         return this.konum;
     }
 
+    // Konum bilgisini dogrulayip gunceller.
     public synchronized void setKonum(String konum) throws GecersizBagajVerisiException {
         metinGuvenligiDogrula(konum, "Konum bilgisi");
         this.konum = konum.trim();
     }
 
+    // Bagajin transfer durumunu dondurur.
     public synchronized String getDurum() {
         return this.durum;
     }
 
+    // Durum bilgisini buyuk harfle kaydedip yuklenme bayragini gunceller.
     public synchronized void setDurum(String durum) throws GecersizBagajVerisiException {
         metinGuvenligiDogrula(durum, "Durum bilgisi");
         this.durum = durum.trim().toUpperCase(Locale.ROOT);
         yuklenmeDurumunuGuncelle();
     }
 
+    // Kayit tarih ve saatini dondurur.
     public LocalDateTime getKayitZamani() {
         return this.kayitZamani;
     }
 
+    // Null degilse kayit zamanini gunceller.
     public void setKayitZamani(LocalDateTime kayitZamani) {
         if (kayitZamani != null) {
             this.kayitZamani = kayitZamani;
         }
     }
 
+    // Kayit aninin milisaniye damgasini dondurur.
     public long getKayitEpochMs() {
         return this.kayitEpochMs;
     }
 
+    // Bagajin ucaga yuklenip yuklenmedigini dondurur.
     public synchronized boolean isYuklendiMi() {
         return this.yuklendiMi;
     }
 
+    // Yuklenme bilgisini gunceller ve durum alanini buna gore esitler.
     public synchronized void setYuklendiMi(boolean yuklendiMi) {
         this.yuklendiMi = yuklendiMi;
         if (yuklendiMi && !DURUM_YUKLENDI.equals(this.durum) && !DURUM_TESLIM_EDILDI.equals(this.durum)) {
@@ -267,6 +295,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         }
     }
 
+    // Dogal siralama: once ucus kodu, esitlikte takip numarasi.
     @Override
     public int compareTo(Bagaj diger) {
         if (diger == null) {
@@ -279,6 +308,7 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         return this.takipNo.compareTo(diger.takipNo);
     }
 
+    // Takip numarasina gore esitlik kontrolu yapar.
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -291,11 +321,13 @@ public abstract class Bagaj implements TakipEdilebilir, Ucretlendirilebilir, Com
         return Objects.equals(this.takipNo, diger.takipNo);
     }
 
+    // Takip numarasindan hash kodu uretir.
     @Override
     public int hashCode() {
         return Objects.hash(this.takipNo);
     }
 
+    // Bagaj satir bilgisini tablo biciminde dondurur.
     @Override
     public synchronized String toString() {
         String sinirEtiketi = agirlikSiniriniAstiMi() ? "ASIM VAR" : "NORMAL";

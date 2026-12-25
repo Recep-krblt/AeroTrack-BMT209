@@ -26,16 +26,19 @@ public class OzelBagaj extends Bagaj {
         setHacimDesi(hacimDesi);
     }
 
+    // Bagaj tur adini "Ozel" olarak dondurur.
     @Override
     public String bagajTurunuGetir() {
         return "Ozel";
     }
 
+    // Ozel bagaj ucretsiz agirlik sinirini dondurur.
     @Override
     public double ucretsizSinirKgGetir() {
         return OZEL_SINIR_KG;
     }
 
+    // Agirlik asimi, sigorta ve hacim (desi) bedelini hesaplar.
     @Override
     public double ekstraAgirlikUcretiHesapla() {
         double agirlikUcreti = ekstraAgirlikHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.15);
@@ -43,10 +46,12 @@ public class OzelBagaj extends Bagaj {
         return agirlikUcreti + this.ekSigortaBedeli + hacimUcreti;
     }
 
+    // Ek sigorta bedelini (TL) dondurur.
     public double getEkSigortaBedeli() {
         return this.ekSigortaBedeli;
     }
 
+    // Sigorta bedelini 0-50000 TL araliginda dogrulayip atar.
     public void setEkSigortaBedeli(double ekSigortaBedeli) throws GecersizBagajVerisiException {
         if (!Double.isFinite(ekSigortaBedeli) || ekSigortaBedeli < 0.0 || ekSigortaBedeli > 50000.0) {
             throw new GecersizBagajVerisiException("Ek sigorta bedeli 0 ile 50000 TL arasinda sonlu bir sayi olmalidir.");
@@ -54,10 +59,12 @@ public class OzelBagaj extends Bagaj {
         this.ekSigortaBedeli = ekSigortaBedeli;
     }
 
+    // Bagajin hacmini (desi) dondurur.
     public float getHacimDesi() {
         return this.hacimDesi;
     }
 
+    // Hacim (desi) degerini 0-500 araliginda dogrulayip atar.
     public void setHacimDesi(float hacimDesi) throws GecersizBagajVerisiException {
         if (!Float.isFinite(hacimDesi) || hacimDesi <= 0.0f || hacimDesi > 500.0f) {
             throw new GecersizBagajVerisiException("Hacim (desi) 0 ile 500 arasinda sonlu bir sayi olmalidir.");
@@ -65,6 +72,7 @@ public class OzelBagaj extends Bagaj {
         this.hacimDesi = hacimDesi;
     }
 
+    // Sigorta ve desi bilgisiyle bagaj satirini dondurur.
     @Override
     public String toString() {
         return super.toString() + String.format(" | Sigorta:%.1f TL | Desi:%.1f",

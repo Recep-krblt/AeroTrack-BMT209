@@ -5,6 +5,7 @@ import java.util.Comparator;
 // Bagajlari agirliklarina gore azalan siralar.
 public class AgirlikComparator implements Comparator<Bagaj> {
 
+    // Iki bagaji agirliga gore buyukten kucuge, esitlikte takip nosuna gore siralar.
     @Override
     public int compare(Bagaj b1, Bagaj b2) {
         if (b1 == b2) {

@@ -32,16 +32,19 @@ public class KabinBagaji extends Bagaj {
         this.dizustuVarMi = dizustuVarMi;
     }
 
+    // Bagaj tur adini "Kabin" olarak dondurur.
     @Override
     public String bagajTurunuGetir() {
         return "Kabin";
     }
 
+    // Kabin bagaji ucretsiz agirlik sinirini dondurur.
     @Override
     public double ucretsizSinirKgGetir() {
         return KABIN_SINIR_KG;
     }
 
+    // Sinir asimi ve varsa olcu cezasini hesaplar.
     @Override
     public double ekstraAgirlikUcretiHesapla() {
         double agirlikFarki = ekstraAgirlikHesapla(getAgirlikKg(), ucretsizSinirKgGetir(), 1.25);
@@ -49,22 +52,27 @@ public class KabinBagaji extends Bagaj {
         return agirlikFarki + olcuCezasi;
     }
 
+    // Kabin olculerine uygunluk bilgisini dondurur.
     public boolean isOlcuUygunMu() {
         return this.olcuUygunMu;
     }
 
+    // Olcu uygunluk durumunu gunceller.
     public void setOlcuUygunMu(boolean olcuUygunMu) {
         this.olcuUygunMu = olcuUygunMu;
     }
 
+    // Icinde dizustu veya elektronik cihaz olup olmadigini dondurur.
     public boolean isDizustuVarMi() {
         return this.dizustuVarMi;
     }
 
+    // Dizustu/elektronik durumunu gunceller.
     public void setDizustuVarMi(boolean dizustuVarMi) {
         this.dizustuVarMi = dizustuVarMi;
     }
 
+    // Olcu ve elektronik etiketiyle bagaj satirini dondurur.
     @Override
     public String toString() {
         return super.toString() + " | Olcu:" + (this.olcuUygunMu ? "Uygun" : "Asimli")

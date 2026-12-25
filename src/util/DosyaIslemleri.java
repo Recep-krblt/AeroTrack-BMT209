@@ -32,6 +32,7 @@ public final class DosyaIslemleri {
     public static final String BAGAJ_DOSYASI = VERI_KLASORU + File.separator + "bagajlar.txt";
     public static final String RAPOR_DOSYASI = VERI_KLASORU + File.separator + "gun_sonu_raporu.txt";
 
+    // Yardimci siniftan nesne uretilmesin diye private yapici.
     private DosyaIslemleri() {
     }
 
@@ -119,6 +120,7 @@ public final class DosyaIslemleri {
         }
     }
 
+    // bagajlar.txt satirini parcalayip uygun Bagaj alt sinifini uretir.
     private static Bagaj satirdanBagajOlustur(String[] p) throws GecersizBagajVerisiException {
         String tur = p[0].trim().toUpperCase(Locale.ROOT);
         String takipNo = p[1].trim();
@@ -164,6 +166,7 @@ public final class DosyaIslemleri {
         bagajlariYaz(merkez.getTumBagajlar());
     }
 
+    // Ucus listesini once gecici .tmp dosyasina yazip ucuslar.txt ile degistirir.
     private static void ucuslariYaz(List<Ucus> ucuslar) throws IOException {
         File hedef = new File(UCUS_DOSYASI);
         // Yazma yarida kalirsa eski dosya bozulmasin diye once .tmp dosyasina yaziyoruz
@@ -197,6 +200,7 @@ public final class DosyaIslemleri {
         Files.move(gecici.toPath(), hedef.toPath(), StandardCopyOption.REPLACE_EXISTING);
     }
 
+    // Bagaj listesini once gecici .tmp dosyasina yazip bagajlar.txt ile degistirir.
     private static void bagajlariYaz(List<Bagaj> bagajlar) throws IOException {
         File hedef = new File(BAGAJ_DOSYASI);
         File gecici = new File(BAGAJ_DOSYASI + ".tmp");
@@ -211,6 +215,7 @@ public final class DosyaIslemleri {
         Files.move(gecici.toPath(), hedef.toPath(), StandardCopyOption.REPLACE_EXISTING);
     }
 
+    // Bagaj nesnesini dosya kaydi icin '|' ayracli satira cevirir.
     private static String bagajSatiraCevir(Bagaj b) {
         String temel = String.join("|",
                 b.getTakipNo(), b.getYolcuAdi(), b.getUcusKodu(),
@@ -276,6 +281,7 @@ public final class DosyaIslemleri {
         Files.move(gecici.toPath(), hedef.toPath(), StandardCopyOption.REPLACE_EXISTING);
     }
 
+    // Veri klasoru yoksa olusturur.
     private static void klasorHazirla() {
         File klasor = new File(VERI_KLASORU);
         if (!klasor.exists()) {
