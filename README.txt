@@ -8,7 +8,7 @@ Grup Üyeleri (Şube 2)
   service.*, util.DosyaIslemleri, util.KonsolYardimcisi, app.AeroTrackApp, data/*
 
 Bağlantılar
-- YouTube Liste Dışı Video: (Video yüklenince bağlantı buraya eklenecek)
+- YouTube Liste Dışı Video: https://www.youtube.com/watch?v=MXQcL_Cxh4w
 - GitHub Deposu: https://github.com/Recep-krblt/AeroTrack-BMT209
 
 Java Sürümü
